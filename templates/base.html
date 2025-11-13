@@ -1,0 +1,243 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <title>{% block title %}مساعد الدراسة{% endblock %}</title>
+        {% block styles %}
+        {% endblock %}
+    </head>
+
+    <body>
+        {% include 'parts/header.html' %}
+        <div class="content">
+            {% block content %}{% endblock %}
+        </div>
+        {% include 'parts/footer.html' %}
+    </body>
+
+</html>
+
+<style>
+    /* styles.css - Islamic Educational Site Styling */
+    :root {
+        --gold-primary: #D4AF37;
+        --gold-secondary: #F9D875;
+        --gold-light: #FFF8E7;
+        --white: #FFFFFF;
+        --cream: #FFFDF0;
+        --dark-brown: #5D4037;
+        --text-dark: #2C1810;
+        --shadow: rgba(212, 175, 55, 0.2);
+    }
+    
+    * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+    }
+    
+    body {
+        font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        background-color: var(--cream);
+        color: var(--text-dark);
+        line-height: 1.6;
+        background-image: 
+            radial-gradient(circle at 25% 25%, rgba(212, 175, 55, 0.05) 0%, transparent 50%),
+            radial-gradient(circle at 75% 75%, rgba(212, 175, 55, 0.05) 0%, transparent 50%);
+        min-height: 100vh;
+        display: flex;
+        flex-direction: column;
+    }
+    
+    /* Islamic Pattern Background */
+    body::before {
+        content: "";
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        background-image: 
+            linear-gradient(30deg, var(--gold-light) 12%, transparent 12.5%, transparent 87%, var(--gold-light) 87.5%, var(--gold-light)),
+            linear-gradient(150deg, var(--gold-light) 12%, transparent 12.5%, transparent 87%, var(--gold-light) 87.5%, var(--gold-light)),
+            linear-gradient(30deg, var(--gold-light) 12%, transparent 12.5%, transparent 87%, var(--gold-light) 87.5%, var(--gold-light)),
+            linear-gradient(150deg, var(--gold-light) 12%, transparent 12.5%, transparent 87%, var(--gold-light) 87.5%, var(--gold-light)),
+            linear-gradient(60deg, rgba(212, 175, 55, 0.3) 25%, transparent 25.5%, transparent 75%, rgba(212, 175, 55, 0.3) 75%, rgba(212, 175, 55, 0.3)),
+            linear-gradient(60deg, rgba(212, 175, 55, 0.3) 25%, transparent 25.5%, transparent 75%, rgba(212, 175, 55, 0.3) 75%, rgba(212, 175, 55, 0.3));
+        background-size: 80px 140px;
+        background-position: 0 0, 0 0, 40px 70px, 40px 70px, 0 0, 40px 70px;
+        opacity: 0.3;
+        z-index: -1;
+    }
+    
+    /* Header Styles */
+    .header {
+        background: linear-gradient(135deg, var(--white) 0%, var(--gold-light) 100%);
+        border-bottom: 3px solid var(--gold-primary);
+        box-shadow: 0 4px 15px var(--shadow);
+        padding: 1rem 2rem;
+        position: relative;
+        overflow: hidden;
+    }
+    
+    .header::before {
+        content: "﷽";
+        position: absolute;
+        top: 50%;
+        left: 2rem;
+        transform: translateY(-50%);
+        font-size: 2rem;
+        color: var(--gold-primary);
+        opacity: 0.3;
+        font-family: 'Segoe UI', sans-serif;
+    }
+    
+    .header-content {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        max-width: 1200px;
+        margin: 0 auto;
+        position: relative;
+    }
+    
+    .logo {
+        display: flex;
+        align-items: center;
+        gap: 1rem;
+    }
+    
+    .logo h1 {
+        color: var(--dark-brown);
+        font-size: 1.8rem;
+        font-weight: bold;
+        text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.1);
+    }
+    
+    .logo-icon {
+        font-size: 2rem;
+        color: var(--gold-primary);
+    }
+    
+    .nav-menu {
+        display: flex;
+        list-style: none;
+        gap: 2rem;
+    }
+    
+    .nav-menu a {
+        text-decoration: none;
+        color: var(--dark-brown);
+        font-weight: 600;
+        font-size: 1.1rem;
+        padding: 0.5rem 1rem;
+        border-radius: 25px;
+        transition: all 0.3s ease;
+        position: relative;
+    }
+    
+    .nav-menu a:hover {
+        background-color: var(--gold-primary);
+        color: var(--white);
+        transform: translateY(-2px);
+    }
+    
+    .nav-menu a.active {
+        background-color: var(--gold-primary);
+        color: var(--white);
+    }
+    
+    /* Main Content */
+    .content {
+        flex: 1;
+        padding: 2rem;
+        max-width: 1200px;
+        margin: 0 auto;
+        width: 100%;
+    }
+    
+    /* Footer Styles */
+    .footer {
+        background: linear-gradient(135deg, var(--dark-brown) 0%, #3E2723 100%);
+        color: var(--gold-light);
+        padding: 2rem;
+        border-top: 3px solid var(--gold-primary);
+        margin-top: auto;
+    }
+    
+    .footer-content {
+        max-width: 1200px;
+        margin: 0 auto;
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+        gap: 2rem;
+        text-align: center;
+    }
+    
+    .footer-section h3 {
+        color: var(--gold-primary);
+        margin-bottom: 1rem;
+        font-size: 1.3rem;
+    }
+    
+    .footer-section p {
+        margin-bottom: 0.5rem;
+        opacity: 0.9;
+    }
+    
+    .footer-bottom {
+        text-align: center;
+        margin-top: 2rem;
+        padding-top: 1rem;
+        border-top: 1px solid rgba(212, 175, 55, 0.3);
+        color: var(--gold-secondary);
+    }
+    
+    /* Responsive Design */
+    @media (max-width: 768px) {
+        .header {
+            padding: 1rem;
+        }
+        
+        .header-content {
+            flex-direction: column;
+            gap: 1rem;
+        }
+        
+        .nav-menu {
+            gap: 1rem;
+        }
+        
+        .nav-menu a {
+            font-size: 1rem;
+            padding: 0.4rem 0.8rem;
+        }
+        
+        .content {
+            padding: 1rem;
+        }
+        
+        .footer-content {
+            grid-template-columns: 1fr;
+            text-align: center;
+        }
+    }
+    
+    @media (max-width: 480px) {
+        .logo h1 {
+            font-size: 1.4rem;
+        }
+        
+        .nav-menu {
+            flex-direction: column;
+            gap: 0.5rem;
+        }
+        
+        .header::before {
+            display: none;
+        }
+    }
+</style>

@@ -1,0 +1,43 @@
+{% load static %}
+<!DOCTYPE html>
+    
+<html lang="ar" dir="rtl">
+
+    <head>
+            <meta charset="UTF-8">
+            <meta name="viewport" content="width=device-width, initial-scale=1.0">
+            <link rel="stylesheet" href="{% static 'login/css/login.css' %}">
+            <title>تسجيل الدخول - مساعد الدراسة</title>
+    </head>
+    <body>           
+        <div class="login-container">
+            <h2>تسجيل الدخول</h2>
+                        
+                <form method="post">
+                    {% csrf_token %}
+                            
+                    <div class="form-group">
+                        <label for="username">اسم المستخدم</label>
+                        <input type="text" id="username" name="username" required>
+                    </div>
+                            
+                    <div class="form-group">
+                        <label for="password">كلمة المرور</label>
+                        <input type="password" id="password" name="password" required>
+                    </div>
+                            
+                    <button type="submit">تسجيل الدخول</button>
+                </form>
+                
+                <div class="signup-link">
+                    <p>ليس لديك حساب؟ <a href="{% url 'signup' %}">أنشئ حساباً</a></p>
+                </div>
+        </div>
+                
+                    {% for message in messages %}
+                    <div class="messages">
+                        <p>{{ message }}</p>
+                    </div>
+                    {% endfor %}
+    </body>
+</html>

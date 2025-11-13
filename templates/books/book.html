@@ -1,0 +1,51 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}
+{{ title }}
+{% endblock title %}
+{% block styles %}
+<link rel="stylesheet" href="{% static 'books/css/book_style.css' %}">
+{% endblock %}
+
+{% block content %}
+
+<div class="content">
+    <aside>
+        <h2>الفهرس</h2>
+        <hr>
+        {% for unit in units %}
+        <h6><a href="#line-{{ unit.id }}">{{ unit.line }}</a></h6>
+        {% endfor %}
+    </aside>
+    
+    <main>
+        <h1 class="book-title">{{ title }}</h1>
+    
+        <div class="group-block">
+    
+            {% for voice, lines in group %}
+    
+            {% for line in lines %}
+    
+            {% if line.is_header %}
+            <h3 id="line-{{line.id}}">{{ line.line }}</h3>
+            {% else %}
+            <p class="book-line">{{line.order}}- {{ line.line }}</p>
+            {% endif %}
+    
+            {% endfor %}
+    
+            {% if voice %}
+            <audio controls>
+                <source src="{{ voice.audio.url }}" type="audio/mpeg">
+                Your browser does not support the audio tag.
+            </audio>
+            {% endif %}
+    
+            {% endfor %}
+        </div>
+    </main>
+    
+</div>
+{% endblock content %}
