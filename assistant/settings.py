@@ -32,6 +32,10 @@ ALLOWED_HOSTS = []
 # Application definition
 
 INSTALLED_APPS = [
+    'events.apps.EventsConfig',
+    'locations.apps.LocationsConfig',
+    'main.apps.MainConfig',
+    'super.apps.SuperConfig',
     'login.apps.LoginConfig',
     'books.apps.BooksConfig',
     'django.contrib.admin',
@@ -40,7 +44,16 @@ INSTALLED_APPS = [
     'django.contrib.sessions',
     'django.contrib.messages',
     'django.contrib.staticfiles',
+
+    'allauth',
+    'allauth.account',
+    'allauth.socialaccount',
+    'allauth.socialaccount.providers.google',
+    'allauth.socialaccount.providers.facebook',
+
 ]
+
+SITE_ID= 1
 
 MIDDLEWARE = [
     'django.middleware.security.SecurityMiddleware',
@@ -50,7 +63,43 @@ MIDDLEWARE = [
     'django.contrib.auth.middleware.AuthenticationMiddleware',
     'django.contrib.messages.middleware.MessageMiddleware',
     'django.middleware.clickjacking.XFrameOptionsMiddleware',
+    # all auth middleware
+    'allauth.account.middleware.AccountMiddleware',
 ]
+
+SOCIALACCOUNT_PROVIDERS={
+    'google':{
+        'APP':{
+            'clint_id': '1',
+            'secret': '1',
+            'key': '',
+        }
+    },
+    'facebook':{
+        'APP':{
+            'clint_id': '1',
+            'secret': '1',
+            'key': '',
+        }
+    },
+}
+# all auth settings
+
+ACCOUNT_ADAPTER='login.adapter.MyAdapter'
+
+# login method
+
+
+ACCOUNT_SIGNUP_FIELDS = ['email*', 'username*', 'password1*', 'password2*']
+ACCOUNT_LOGIN_METHODS = {'email'}
+LOGIN_REDIRECT_URL='index'
+LOGIN_URL='login'
+
+# # first step in security
+
+# ACCOUNT_SIGNUP_FORM_HONEYPOT_FIELD= 'lastname' 
+
+# ACCOUNT_LOGOUT_REDIRECT_URL='home'
 
 ROOT_URLCONF = 'assistant.urls'
 
@@ -68,6 +117,12 @@ TEMPLATES = [
         },
     },
 ]
+
+AUTHENTICATION_BACKENDS=[
+    'django.contrib.auth.backends.ModelBackend',
+    'allauth.account.auth_backends.AuthenticationBackend',
+]
+
 
 WSGI_APPLICATION = 'assistant.wsgi.application'
 
@@ -100,6 +155,7 @@ AUTH_PASSWORD_VALIDATORS = [
         'NAME': 'django.contrib.auth.password_validation.NumericPasswordValidator',
     },
 ]
+
 
 
 # Internationalization

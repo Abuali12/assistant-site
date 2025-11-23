@@ -40,6 +40,9 @@ def signup(request):
 
     return render(request, 'login/signup.html')
 
+def profile(request):
+    return render(request, 'login/profile.html')
+
 def logout_view(request):
     logout(request)
     return redirect('login')

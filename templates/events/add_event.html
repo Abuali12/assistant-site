@@ -1,0 +1,21 @@
+{% extends 'base.html' %}
+
+{% block styles %}
+
+{% endblock styles%}
+
+{% block title %}
+إضافة دورة
+{% endblock title%}
+
+{% block content %}
+<div class="container">
+    <div class="add_event">
+        <form action="" method="post">
+            {% csrf_token %}
+            {{form.as_p}}
+            <button type="submit">إضافة</button>
+        </form>
+    </div>
+</div>
+{% endblock content %}

@@ -1,0 +1,28 @@
+{% extends 'base.html' %}
+
+{% block title %}
+events
+{% endblock title %}
+
+{% block content %}
+<div class="container">
+    <div class="event-card">
+        {% for event in events %}
+        {% if  event.event_img  %}
+        <img src="{{ event.event_img.url }}" alt="صورة الفعالية">
+        {% endif %}
+        <h3>عنوان الدورة: <a href="{% url 'event' event.title%}">{{event.title}}</a></h3>
+        <h4>نوع الدورة: {{event.activity_type}} </h4>
+        <p>المكان: <a href="{%url 'location' event.location %}">{{event.location.name}}</a></p>
+        <p>يقدمها: {{ event.teacher }}</p>
+        <br><br>
+        {% endfor %}
+    </div>
+    
+    <div class="add-event">
+        <p>لديك دورة تريد إضافتها؟ <a href="{% url 'add_event' %}">اضغط هنا</a></p>
+    </div>
+</div>
+
+
+{% endblock content %}

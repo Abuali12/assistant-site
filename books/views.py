@@ -3,10 +3,10 @@ from .models import Book,Line, Voice
 # Create your views here.
 def index(request):
     x= Book.objects.all()
-    return render(request, 'books/index.html', {'books': x})
+    return render(request, 'books/books.html', {'books': x})
 
-def book(request, book_id):
-    book= get_object_or_404(Book,id= book_id)
+def book(request, book_title):
+    book= get_object_or_404(Book,title= book_title)
     book_content=book.lines.all()
     units= Line.objects.filter(is_header=True)
     title=book.title

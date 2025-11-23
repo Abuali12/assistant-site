@@ -3,12 +3,13 @@
         <a href="/" class="nav-logo">مساعد الدراسة</a>
         <ul class="nav-links">
         <li><a href="{% url 'index' %}">الرئيسية</a></li>
-            <!-- <li><a href="#">الكتب</a></li>
-            <li><a href="#">من نحن</a></li> -->
+            <li><a href="{%  url 'books' %}">الكتب</a></li>
+            <li><a href="{% url 'events' %}">الدورات</a></li>
+            <li><a href="{% url 'locations' %}">الأماكن</a></li>
             {% if not request.user.is_authenticated %}
-            <li><a href="{% url 'signup' %}">تسجيل الدخول</a></li>
+            <li><a href="{% url 'login' %}">تسجيل الدخول</a></li>
             {% else %}
-            
+            <li><a href="{% url 'profile' %}">{{ request.user.username }}</a></li>
             {% endif %}
         </ul>
     </div>

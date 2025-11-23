@@ -1,0 +1,60 @@
+{% extends 'base.html' %}
+
+{% block title %}
+{{ location.name }}
+{% endblock title %}
+
+{% block styles %}
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"
+    integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin="" />
+
+{% endblock styles%}
+
+{% block content %}
+
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"
+    integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin="">
+</script>
+
+<div class="container">
+    <div id="map" style="height: 300px;"></div>
+    <dl class="location_card">
+        <dt>الاسم:</dt>
+        <dd>{{location.name}}</dd>
+        <dt>العنوان:</dt>
+        <dd>{{location.state}}- {{location.city}}- {{location.hood}}</dd>
+        <dt>رقم التواصل:</dt>
+        <dd>{{location.contact}}</dd>
+    </dl>
+    <hr>
+    <div class="location_events">
+        <h3>الدورات بالمسجد:</h3>
+        {% for event in events %}
+        <dl>
+            <dt>الدورة:</dt>
+            <dd><a href="{% url 'event' event.title %}">{{event.title}}</a></dd>
+            <dt>يقدمها:</dt>
+            <dd>{{event.teacher}}</dd>
+        </dl>
+        <br>
+
+        {% endfor %}
+    </div>
+
+</div>
+
+
+<script>
+        var map = L.map('map').setView([{{ location.latitude }}, {{ location.longitude }}], 13);
+        L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {
+            maxZoom: 19,
+            attribution: '&copy; <a href="http://www.openstreetmap.org/copyright">OpenStreetMap</a>'
+        }).addTo(map);
+        var marker;
+        L.marker([{{ location.latitude }}, {{ location.longitude }}]).addTo(map)
+        .bindPopup('<b>{{location.name}}</b>');
+</script>
+
+
+
+{% endblock content %}

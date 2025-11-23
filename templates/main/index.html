@@ -1,0 +1,25 @@
+{% extends 'base.html' %}
+
+{% block title %}
+main
+{% endblock title %}
+
+{% block content %}
+<ul>
+    <li><a href="{% url 'books' %}">
+        <img src="{{ book.image.url }}" alt="book cover">
+        <h2>books</h2>
+    </a>
+    </li>
+    <li><a href="{% url 'events' %}">
+            <img src="{{ book.image.url }}" alt="book cover">
+            <h2>events</h2>
+        </a>
+    </li>
+    <li><a href="{% url 'locations' %}">
+            <img src="{{ book.image.url }}" alt="book cover">
+            <h2>locations</h2>
+        </a>
+    </li>
+</ul>
+{% endblock content %}

@@ -1,0 +1,37 @@
+{% extends 'base.html' %}
+
+{% block styles %}
+
+{% endblock styles%}
+
+{% block title %}
+
+{% endblock title%}
+
+{% block content %}
+<div class="content">
+    {% for event in events %}
+    <div class="event_card">
+        {% if event.event_img %}
+        <img src="{{ event.event_img.url }}" alt="صورة الفعالية">
+        {% endif %}
+        <h2>{{ event.title }}</h2>
+        <h3>نوع الفعالية: {{ event.activity_type }}</h3>
+        <h3> اسم منظم الفعالية:{{ event.organizer }} </h3>
+        <p> وصف الفعالية: {{ event.description }}</p>
+        <h3>المكان: {{ event.location }}</h3>
+        <p>ابتداء من {{event.starting}}</p>
+        {% if event.is_recusive %}
+        <h4>حدث دوري</h4>
+        {% else %}
+        <h4>حدث لمرة واحدة</h4>
+        {% endif %}
+    </div>
+    <br>
+    <button><a href="{% url 'edit_event' event.title %}">تعديل الفعالية</a></button>
+    <button><a href="{% url 'delete_event' event.title %}">حذف الفعالية</a></button>
+    <hr>
+    <br>
+    {% endfor %}
+</div>
+{% endblock content %}

@@ -1,0 +1,83 @@
+{% extends 'base.html' %}
+
+{% block styles %}
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin="" />
+{% endblock styles%}
+
+{% block title %}
+locations
+{% endblock title %}
+
+{% block content %}
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"
+    integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin="">
+</script>
+
+
+<div class="container">
+    
+    <div class="filters">
+        <form action="" method="get">
+            <label for="search">البحث</label>
+            <input type="text" name="search" id="search" placeholder="بحث بالاسم" value="{{ request.get.name }}">
+            <label for="state">الولاية</label>
+            <input type="text" name="state" id="state">
+            <label for="city">المدينة</label>
+            <input type="text" name="city" id="city">
+            <label for="hood">الحي</label>
+            <input type="text" name="hood" id="hood">
+            <button type="submit">بحث</button>
+        </form>
+    </div>
+
+    <div id="map" style="height: 400px;"></div>
+
+    <div class="locations_list">
+        {% for location in locations %}
+            <h3><a href="{% url 'location' location.name%}">{{ location.name }}</a></h3>
+            <p> {{ location.state }}- {{ location.city }}- {{ location.hood }} </p>
+        {% endfor %}
+    </div>
+</div>
+
+    <script>
+        var map = L.map('map').setView([19.6, 37.22], 13);
+        L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {
+            maxZoom: 19,
+            attribution: '&copy; <a href="http://www.openstreetmap.org/copyright">OpenStreetMap</a>'
+        }).addTo(map);
+
+        {% for location in locations %}
+            L.marker([{{location.latitude}}, {{location.longitude}}]).addTo(map)
+            .bindPopup('<b>{{location.name}}</b>');
+        {% endfor %}
+
+        var marker;
+
+        function onMapClick(e){
+            const lat= e.latlng.lat;
+            const long= e.latlng.lng;
+
+        }
+
+        map.on('click', onMapClick);
+
+        const locationsData = JSON.parse(document.getElementById('locations-data').textContent);
+
+    </script>
+
+
+<br>
+<br>
+
+<div class="add-location">
+    <p>لديك موقع تريد إضافته؟<a href="{% url 'add_location' %}">اضغط هنا</a></p>
+</div>
+{% endblock content %}
+
+
+
+<!-- 
+        var marker = L.marker([19.6, 37.22]).addTo(map);
+        var marker = L.marker([19.65, 37.22]).addTo(map);
+        marker.bindPopup("<b>Hello world!</b><br>I am a popup.").openPopup(); -->
