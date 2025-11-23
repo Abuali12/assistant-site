@@ -27,9 +27,6 @@ def add_event(request):
         form= EventForm(request.POST, user=request.user)
         if form.is_valid():
             event= form.save(commit=False)
-            date= form.cleaned_data['event_date']
-            time= form.cleaned_data['event_time']
-            event.starting= datetime.combine(date,time)
             event.organizer= request.user
             event.save()
             return redirect('events')
