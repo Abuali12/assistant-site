@@ -41,11 +41,14 @@ def add_location(request):
     return render(request, 'locations/add_location.html', {'form': form})
 
 @login_required
-def edit_location(request):
+def edit_location(request, location_name):
+    location= get_object_or_404(Location, name= location_name)
+    context= {'location':location}
     return render(request, 'locations/edit_location.html')
 
 @login_required
 def delete_location(request, location_name):
-    location= Location.objects.get(name=location_name)
+    location= get_object_or_404(Location,name=location_name)
     location.delete()
-    return redirect('home')
+    location.save()
+    return redirect('locations')

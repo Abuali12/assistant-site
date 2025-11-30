@@ -1,8 +1,10 @@
 from django.shortcuts import render, redirect, get_object_or_404
 from .models import Event, Activity
+from login.models import Profile
 from django.contrib.auth.decorators import login_required
+from django.views.decorators.http import require_POST
 from .forms import EventForm
-from datetime import datetime
+import os
 # Create your views here.
 
 def events(request):
@@ -23,11 +25,13 @@ def myevents(request):
 
 @login_required
 def add_event(request):
+    profile= Profile.objects.get(user= request.user)
     if request.method == 'POST':
         form= EventForm(request.POST, user=request.user)
         if form.is_valid():
             event= form.save(commit=False)
             event.organizer= request.user
+            profile.is_organizer= True
             event.save()
             return redirect('events')
     else:
@@ -37,11 +41,33 @@ def add_event(request):
 
 @login_required
 def edit_event(request, event_name):
-    event= Event.objects.get(title=event_name)
-    return render(request, 'events/edit_event.html')
+    event= get_object_or_404(Event, title=event_name)
+    if request.method == 'POST':
+        form = EventForm(request.POST, request.FILES, user=request.user, instance= event)
+        if form.is_valid():
+            event= form.save(commit=False)
+            event.organizer= request.user
+            event.save()
+            return redirect('myevents')
+    else:
+        form= EventForm(user= request.user, instance= event)
+
+    context= {'event': event, 'form': form}
+    return render(request, 'events/edit_event.html', context)
 
 @login_required
+def not_organizer(request):
+    profile= Profile.objects.get(user= request.user)
+    profile.is_organizer= False
+    profile.save()
+    return redirect('index')
+
+@login_required
+@require_POST
 def delete_event(request, event_name):
-    event= Event.objects.get(title=event_name)
+    event= get_object_or_404(Event, title=event_name)
+    image_path= event.event_img.path if event.event_img else None
     event.delete()
-    return redirect('home')
+    if image_path and os.path.exists(image_path):
+        os.remove(image_path)
+    return redirect('myevents')

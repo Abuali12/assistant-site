@@ -1,0 +1,47 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block styles %}
+
+{% endblock styles%}
+
+{% block title %}
+
+{% endblock title%}
+
+{% block content %}
+<div class="container">
+    <h2> {{book_title}} </h2>
+    <h3> {{lesson.title}} </h3>
+    <p> {{lesson.content}} </p>
+    <hr>
+    {% if lesson.extra %}
+    <dt>الشرح:</dt>
+    <dd>{{lesson.extra}}</dd>
+    {% endif %}
+
+    {% if lesson.audio %}
+    <audio controls>
+        <source src="{{ lesson.audio.url }}">
+        متصفحك لا يدعم خاصية الصوت
+    </audio>
+    {% endif %}
+
+    {% if lesson.video %}
+    <video controls>
+        <source src="{{ lesson.video.url }}">
+        متصفحك لا يدعم خاصية الفيديو
+    </video>
+    {% endif %}
+    <br><br>
+    {% if lesson.book.book_organizer == request.user%}
+    <span><a href="{% url 'edit_lesson' lesson.title %}">تعديل</a></span>
+    <form action="{% url 'delete_lesson' lesson.title %}" method="post">
+        {% csrf_token %}
+        <button type="submit">حذف</button>
+    </form>
+    {% endif %}
+
+</div>
+
+{% endblock content %}

@@ -83,6 +83,12 @@ SOCIALACCOUNT_PROVIDERS={
         }
     },
 }
+
+# file regulations
+
+DATA_UPLOAD_MAX_MEMORY_SIZE= 100*1024*1024
+FILE_UPLOAD_MAX_MEMORY_SIZE= 100*1024*1024
+
 # all auth settings
 
 ACCOUNT_ADAPTER='login.adapter.MyAdapter'

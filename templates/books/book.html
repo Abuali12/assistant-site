@@ -2,7 +2,7 @@
 {% load static %}
 
 {% block title %}
-{{ title }}
+{{ book.title }}
 {% endblock title %}
 {% block styles %}
 <link rel="stylesheet" href="{% static 'books/css/book_style.css' %}">
@@ -12,19 +12,34 @@
 
 <div class="content">
     <aside>
-        <h2>الفهرس</h2>
+        <h2>الدروس</h2>
+        {% if book.book_organizer == request.user%}
+
+        <h6><a href="{% url 'add_lesson' book.title %}">إضافة درس</a></h6>
         <hr>
-        {% for unit in units %}
-        <h6><a href="#line-{{ unit.id }}">{{ unit.line }}</a></h6>
+        {% for lesson in lessons %}
+        <h6><a href="#{{lesson.title}}">{{ lesson.title }}</a>
+        <span><a href="{% url 'edit_lesson' lesson.title %}">تعديل</a></span>
+        </h6>
         {% endfor %}
+        {% else %}
+        {% for lesson in lessons %}
+        <h6><a href="#{{lesson.title}}">{{ lesson.title }}</a></h6>
+        {% empty %}
+        <h6>دروس جديدة قريبا</h6>
+        {% endfor %}
+        {% endif %}
     </aside>
     
     <main>
-        <h1 class="book-title">{{ title }}</h1>
+        <h1 class="book-title">{{book.title }}</h1>
     
         <div class="group-block">
+            {% for lesson in lessons %}
+            <p id="{{lesson.title}}"><a href="{% url 'lesson' book.title lesson.title %}">{{lesson.content}}</a></p>
+            {% endfor %}
     
-            {% for voice, lines in group %}
+            <!-- {% for voice, lines in group %}
     
             {% for line in lines %}
     
@@ -43,7 +58,7 @@
             </audio>
             {% endif %}
     
-            {% endfor %}
+            {% endfor %} -->
         </div>
     </main>
     

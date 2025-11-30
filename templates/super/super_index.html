@@ -1,13 +1,44 @@
 {% extends 'base.html' %}
+{% load static %}
 
 {% block styles %}
 
 {% endblock styles%}
 
 {% block title %}
-
+الرئيسية
 {% endblock title%}
 
 {% block content %}
+<div class="container">
+    <ul>
+        <li>
+            <a href="{% url 'super_books' %}">
+                <img src="{{ book.image.url }}" alt="book cover">
+                <h2>books</h2>
+            </a>
+        </li>
 
+        <li>
+            <a href="{% url 'super_events' %}">
+                <img src="{{ book.image.url }}" alt="book cover">
+                <h2>events</h2>
+            </a>
+        </li>
+
+        <li>
+            <a href="{% url 'super_activities' %}">
+                <img src="{{ book.image.url }}" alt="book cover">
+                <h2>activities</h2>
+            </a>
+        </li>
+
+        <li>
+            <a href="{% url 'super_locations' %}">
+                <img src="{{ book.image.url }}" alt="book cover">
+                <h2>locations</h2>
+            </a>
+        </li>
+    </ul>
+</div>
 {% endblock content %}

@@ -2,15 +2,33 @@
     <div class="nav-container">
         <a href="/" class="nav-logo">مساعد الدراسة</a>
         <ul class="nav-links">
+        {% if user.is_superuser %}
+            <li><a href="{% url 'super_index' %}">الرئيسية</a></li>
+            <li><a href="{%  url 'super_books' %}">الكتب</a></li>
+            <li><a href="{% url 'super_events' %}">الدورات</a></li>
+            <li><a href="{% url 'super_locations' %}">الأماكن</a></li>
+            <li><a href="{% url 'super_activities' %}">الأنشطة</a></li>
+
+        {% else %}
         <li><a href="{% url 'index' %}">الرئيسية</a></li>
             <li><a href="{%  url 'books' %}">الكتب</a></li>
             <li><a href="{% url 'events' %}">الدورات</a></li>
             <li><a href="{% url 'locations' %}">الأماكن</a></li>
-            {% if not request.user.is_authenticated %}
-            <li><a href="{% url 'login' %}">تسجيل الدخول</a></li>
-            {% else %}
-            <li><a href="{% url 'profile' %}">{{ request.user.username }}</a></li>
+            {% if user.profile.is_organizer %}
+            <li><a href="{% url 'myevents' %}">دوراتي</a></li>
             {% endif %}
+
+            {% if user.profile.is_teacher %}
+            <li><a href="{% url 'mybooks' %}">كتبي</a></li>
+            {% endif %}
+        
+        {% endif %}
+        {% if not request.user.is_authenticated %}
+            <li><a href="{% url 'login' %}">تسجيل الدخول</a></li>
+        {% else %}
+            <li><a href="{% url 'profile' %}">{{ user.profile.user }}</a></li>
+        {% endif %}
+
         </ul>
     </div>
 </nav>

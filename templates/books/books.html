@@ -23,7 +23,8 @@
                 </h2>
             </a>
 
-            <h3>{{ book.author }}</h3>
+            <h3>المؤلف:{{ book.author }}</h3>
+            <h4> يشرحه:{{book.teacher}} </h4>
             <div>
                 <p> {{book.description}} </p>
             </div>
@@ -31,6 +32,9 @@
     
         {% endfor %}
     </ul>
+    <div class="add-book">
+        <p><a href="{% url 'add_book' %}"> إضافة كتاب</a></p>
+    </div>
 
 </div>
 {% endblock content %}

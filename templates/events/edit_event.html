@@ -5,9 +5,13 @@
 {% endblock styles%}
 
 {% block title %}
-تعديل الدورة
+تعديل {{event.title}}
 {% endblock title%}
 
 {% block content %}
-edit event
+<form action="" method="post">
+    {% csrf_token %}
+    {{form.as_p}}
+    <button type="submit">تعديل</button>
+</form>
 {% endblock content %}

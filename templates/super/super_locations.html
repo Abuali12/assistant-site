@@ -1,13 +1,29 @@
 {% extends 'base.html' %}
+{% load static %}
 
 {% block styles %}
 
 {% endblock styles%}
 
 {% block title %}
-super locations
+الأماكن
 {% endblock title%}
 
 {% block content %}
-super locations
+<div class="container">
+    <div class="locations_list">
+        {% for location in locations %}
+        <h3><a href="{% url 'location' location.name %}">{{ location.name }}</a></h3>
+        <p> {{ location.state }}- {{ location.city }}- {{ location.hood }} </p>
+        <p>
+            <a href="{% url 'edit_location' location.name %}">تعديل</a>
+            <a href="{% url 'delete_location' location.name %}">حذف</a>
+        </p>
+        <br><br>
+        {% endfor %}
+    </div>
+
+    <p><a href="{% url 'add_location' %}">إضافة</a></p>
+
+</div>
 {% endblock content %}

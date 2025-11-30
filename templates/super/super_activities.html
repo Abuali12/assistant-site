@@ -1,0 +1,31 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block styles %}
+
+{% endblock styles%}
+
+{% block title %}
+
+{% endblock title%}
+
+{% block content %}
+<div class="container">
+    <div class="activity-card">
+        {% for activity in activities %}
+        <dt>العنوان: </dt>
+        <dd> {{activity.name}} </dd>
+        <dt>الوصف: </dt>
+        <dd> {{activity.description}} </dd>
+        <p>
+            <a href="{% url 'edit_activity' activity.name %}">تعديل</a>
+            <a href="{% url 'delete_activity' activity.name%}">حذف</a>
+        </p>
+        <br><br>
+        {% endfor %}
+        <p><a href="{% url 'add_activity' %}">إضافة</a></p>
+    </div>
+
+</div>
+
+{% endblock content %}

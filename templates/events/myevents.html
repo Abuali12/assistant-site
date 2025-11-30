@@ -17,10 +17,9 @@
         {% endif %}
         <h2>{{ event.title }}</h2>
         <h3>نوع الفعالية: {{ event.activity_type }}</h3>
-        <h3> اسم منظم الفعالية:{{ event.organizer }} </h3>
         <p> وصف الفعالية: {{ event.description }}</p>
         <h3>المكان: {{ event.location }}</h3>
-        <p>ابتداء من {{event.starting}}</p>
+        <p>الوقت:  {{event.starting}}</p>
         {% if event.is_recusive %}
         <h4>حدث دوري</h4>
         {% else %}
@@ -29,9 +28,14 @@
     </div>
     <br>
     <button><a href="{% url 'edit_event' event.title %}">تعديل الفعالية</a></button>
-    <button><a href="{% url 'delete_event' event.title %}">حذف الفعالية</a></button>
-    <hr>
-    <br>
+    <form action="{% url 'delete_event' event.title %}" method="post">
+        {% csrf_token %}
+        <button type="submit">حذف الفعالية</button>
+    </form>
+    {% empty %}
+    <p>ليس لديك دورات قائمة حاليا.</p>
+    <p><a href="{% url 'add_event'%}">إضافة دورة.</a></p>
+    <p>لا ترغب بإضافة دورات اخرى مستقبلا؟ <a href="{% url 'not_organizer' %}"> اضغط هنا</a></p>
     {% endfor %}
 </div>
 {% endblock content %}

@@ -1,0 +1,49 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block styles %}
+<link rel="stylesheet" href="{% static 'books/css/index_style.css' %}">
+{% endblock styles%}
+
+{% block title %}
+كتبي
+{% endblock title%}
+
+{% block content %}
+<div class="content">
+    <h1>الكتب</h1>
+
+    <ul class="book-list">
+        {% for book in books %}
+        <li class="book-item">
+            <a class="book-link" href="{% url 'book' book.title %}">
+                <img src="{{ book.image.url }}" alt="book cover">
+                <h2>
+                    {{ book.title }}
+                </h2>
+            </a>
+
+            <h3>المؤلف:{{ book.author }}</h3>
+            <h4> يشرحه:{{book.teacher}} </h4>
+            <div>
+                <p> {{book.description}} </p>
+            </div>
+            <a href="{% url 'edit_book' book.title %}">تعديل </a>
+            <form action="{% url 'delete_book' book.title %}" method="post">
+                {% csrf_token %}
+                <button type="submit">حذف</button>
+            </form>
+        </li>
+        {% empty %}
+        <div class="empty">
+            <p>ليس لديك كتب حاليا.</p>
+            <p>لا ترغب بإضافة كتب اخرى مستقبلا؟ <a href="{% url 'not_teacher' %}"> اضغط هنا</a></p>    
+        </div>
+        {% endfor %}
+    </ul>
+    <div class="add-book">
+        <p><a href="{% url 'add_book' %}"> إضافة كتاب</a></p>
+    </div>
+
+</div>
+{% endblock content %}
