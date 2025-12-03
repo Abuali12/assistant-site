@@ -24,7 +24,7 @@
         
         {% endif %}
         {% if not request.user.is_authenticated %}
-            <li><a href="{% url 'login' %}">تسجيل الدخول</a></li>
+            <li><a href="{% url 'account_login' %}">تسجيل الدخول</a></li>
         {% else %}
             <li><a href="{% url 'profile' %}">{{ user.profile.user }}</a></li>
         {% endif %}

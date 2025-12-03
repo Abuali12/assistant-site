@@ -12,7 +12,7 @@
     </head>
     <body>           
         <div class="container">                        
-                <form method="post">
+                <form method="post" action="{% url 'account_login' %}">
                     <h2>تسجيل الدخول</h2>
 
                     {% csrf_token %}
@@ -26,9 +26,14 @@
                         <button type="submit">تسجيل الدخول</button>
                     </fieldset>
                 </form>
+                {% if form.errors %}
+                <div class="error">
+                    {{form.errors}}
+                </div>
+                {% endif %}
                 
                 <div class="signup-link">
-                    <p>ليس لديك حساب؟ <a href="{% url 'signup' %}">أنشئ حساباً</a></p>
+                    <p>ليس لديك حساب؟ <a href="{% url 'account_signup' %}">أنشئ حساباً</a></p>
                 </div>
                 <hr>
                 <a class="google" href="{% provider_login_url 'google' %}">

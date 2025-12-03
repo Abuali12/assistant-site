@@ -10,7 +10,7 @@
 </head>
 <body>
     <div class="container">
-        <form action="{% url 'account_login' %}" method="post">
+        <form action="{% url 'account_signup' %}" method="post">
             {% csrf_token %}
             <h2>إنشاء حساب</h2>
             <fieldset>
@@ -30,7 +30,7 @@
             </fieldset>
         </form>
         
-        <p>لديك حساب بالفعل؟ <a href=" {%url 'login'%} ">سجل الدخول</a></p>
+        <p>لديك حساب بالفعل؟ <a href=" {%url 'account_login'%} ">سجل الدخول</a></p>
         
         <hr>
         <a class="google" href="{% provider_login_url 'google' %}">

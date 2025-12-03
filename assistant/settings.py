@@ -26,7 +26,10 @@ SECRET_KEY = 'django-insecure-_k(y-#bm32lsy!+7sfi9i0lp#*%xu^tc7nl4n9bwo=9yp7bx)m
 # SECURITY WARNING: don't run with debug turned on in production!
 DEBUG = True
 
-ALLOWED_HOSTS = ['hassanabuali.pythonanywhere.com']
+ALLOWED_HOSTS = [
+    'hassanabuali.pythonanywhere.com',
+    '127.0.0.1',
+]
 
 
 # Application definition
@@ -41,6 +44,7 @@ INSTALLED_APPS = [
     'django.contrib.admin',
     'django.contrib.auth',
     'django.contrib.contenttypes',
+    'django.contrib.sites',
     'django.contrib.sessions',
     'django.contrib.messages',
     'django.contrib.staticfiles',
@@ -53,7 +57,7 @@ INSTALLED_APPS = [
 
 ]
 
-SITE_ID= 1
+SITE_ID= 2
 
 MIDDLEWARE = [
     'django.middleware.security.SecurityMiddleware',
@@ -67,22 +71,7 @@ MIDDLEWARE = [
     'allauth.account.middleware.AccountMiddleware',
 ]
 
-SOCIALACCOUNT_PROVIDERS={
-    'google':{
-        'APP':{
-            'clint_id': '1',
-            'secret': '1',
-            'key': '',
-        }
-    },
-    'facebook':{
-        'APP':{
-            'clint_id': '1',
-            'secret': '1',
-            'key': '',
-        }
-    },
-}
+
 
 # file regulations
 
@@ -91,19 +80,20 @@ FILE_UPLOAD_MAX_MEMORY_SIZE= 100*1024*1024
 
 # all auth settings
 
-ACCOUNT_ADAPTER='login.adapter.MyAdapter'
+# ACCOUNT_ADAPTER='login.adapter.MyAdapter'
 
 # login method
 
 
 ACCOUNT_SIGNUP_FIELDS = ['email*', 'username*', 'password1*', 'password2*']
-ACCOUNT_LOGIN_METHODS = {'email'}
-LOGIN_REDIRECT_URL='index'
-LOGIN_URL='login'
+ACCOUNT_LOGIN_METHODS = {'username'}
+LOGIN_REDIRECT_URL= 'index'
+ACCOUNT_LOGOUT_REDIRECT_URL= 'index'
+
 
 # # first step in security
 
-# ACCOUNT_SIGNUP_FORM_HONEYPOT_FIELD= 'lastname' 
+ACCOUNT_SIGNUP_FORM_HONEYPOT_FIELD= 'lastname' 
 
 # ACCOUNT_LOGOUT_REDIRECT_URL='home'
 
