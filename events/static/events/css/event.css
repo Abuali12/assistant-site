@@ -1,0 +1,341 @@
+/* event-detail.css - Individual event page styling */
+.content {
+    max-width: 900px;
+    margin: 2rem auto;
+    padding: 0 1rem;
+}
+
+.event_card {
+    background: var(--white);
+    border: 2px solid var(--gold-primary);
+    border-radius: 12px;
+    padding: 2.5rem;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.05);
+}
+
+.event_card img {
+    width: 100%;
+    height: 400px;
+    object-fit: cover;
+    border-radius: 8px;
+    margin-bottom: 2rem;
+    border: 1px solid var(--gold-light);
+}
+
+.event_card h2 {
+    color: var(--dark-brown);
+    font-size: 2rem;
+    margin-bottom: 1.5rem;
+    padding-bottom: 0.8rem;
+    border-bottom: 2px solid var(--gold-secondary);
+}
+
+.event_card h3 {
+    color: var(--text-dark);
+    font-size: 1.3rem;
+    margin: 1.2rem 0 0.5rem 0;
+    font-weight: 600;
+}
+
+.event_card h3 a {
+    color: var(--gold-primary);
+    text-decoration: none;
+    transition: all 0.2s ease;
+}
+
+.event_card h3 a:hover {
+    color: var(--dark-brown);
+    text-decoration: underline;
+}
+
+.event_card>p {
+    color: var(--text-dark);
+    font-size: 1.1rem;
+    line-height: 1.7;
+    margin: 1rem 0;
+    padding: 1rem;
+    background: var(--gold-light);
+    border-radius: 8px;
+    border-right: 3px solid var(--gold-primary);
+}
+
+.event_card h4 {
+    display: inline-block;
+    padding: 0.5rem 1.2rem;
+    border-radius: 20px;
+    font-size: 1rem;
+    font-weight: 600;
+    margin: 1rem 0;
+}
+
+.event_card h4:contains("دوري") {
+    background: #D1FAE5;
+    color: #065F46;
+    border: 1px solid #A7F3D0;
+}
+
+.event_card h4:contains("مرة واحدة") {
+    background: #FEE2E2;
+    color: #991B1B;
+    border: 1px solid #FECACA;
+}
+
+/* Event info grid for better organization */
+.event-info {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 1.5rem;
+    margin: 2rem 0;
+    padding: 1.5rem;
+    background: #F9FAFB;
+    border-radius: 8px;
+    border: 1px solid var(--gold-secondary);
+}
+
+.event-info-item {
+    padding: 0.5rem 0;
+}
+
+.event-info-label {
+    color: var(--dark-brown);
+    font-weight: 600;
+    font-size: 0.95rem;
+    margin-bottom: 0.3rem;
+}
+
+.event-info-value {
+    color: var(--text-dark);
+    font-size: 1rem;
+    line-height: 1.5;
+}
+
+/* Starting date styling */
+.event_card p:contains("ابتداء") {
+    background: linear-gradient(135deg, var(--gold-light) 0%, transparent 100%);
+    padding: 1rem;
+    border-radius: 8px;
+    font-weight: 600;
+    color: var(--dark-brown);
+    border-right: 3px solid var(--gold-primary);
+    margin: 1.5rem 0;
+}
+
+/* Location link special styling */
+.location-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    color: var(--gold-primary);
+    text-decoration: none;
+    font-weight: 600;
+    padding: 0.5rem;
+    border-radius: 6px;
+    transition: all 0.2s ease;
+}
+
+.location-link:hover {
+    background: var(--gold-light);
+    color: var(--dark-brown);
+}
+
+.location-link::before {
+    content: "📍";
+    font-size: 1.1rem;
+}
+
+/* Activity type badge */
+.activity-type {
+    display: inline-block;
+    padding: 0.5rem 1rem;
+    border-radius: 20px;
+    font-size: 0.9rem;
+    font-weight: 500;
+    margin-bottom: 1rem;
+    background: var(--gold-light);
+    color: var(--dark-brown);
+    border: 1px solid var(--gold-primary);
+}
+
+/* Updated event-detail.css with days display */
+.days-list {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    margin: 1rem 0;
+    padding: 0;
+    list-style: none;
+}
+
+.day-item {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.3rem;
+    padding: 0.4rem 0.8rem;
+    background: var(--gold-light);
+    color: var(--dark-brown);
+    border-radius: 20px;
+    font-size: 0.9rem;
+    font-weight: 500;
+    border: 1px solid var(--gold-secondary);
+}
+
+.day-item::before {
+    content: "✓";
+    color: var(--gold-primary);
+    font-size: 0.8rem;
+}
+
+/* Add to the event-info grid */
+.event-info-item.days {
+    grid-column: 1 / -1;
+    /* Make days span full width */
+    margin-top: 1rem;
+    padding-top: 1rem;
+    border-top: 1px solid var(--gold-secondary);
+}
+
+.days-label {
+    display: block;
+    color: var(--dark-brown);
+    font-weight: 600;
+    margin-bottom: 0.8rem;
+    font-size: 1rem;
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+    .content {
+        padding: 1rem;
+        margin: 1rem auto;
+    }
+
+    .event_card {
+        padding: 1.5rem;
+    }
+
+    .event_card img {
+        height: 300px;
+        margin-bottom: 1.5rem;
+    }
+
+    .event_card h2 {
+        font-size: 1.6rem;
+        margin-bottom: 1.2rem;
+    }
+
+    .event_card h3 {
+        font-size: 1.1rem;
+    }
+
+    .event_card>p {
+        font-size: 1rem;
+        padding: 0.8rem;
+    }
+
+    .event-info {
+        grid-template-columns: 1fr;
+        padding: 1rem;
+        gap: 1rem;
+    }
+}
+
+@media (max-width: 480px) {
+    .event_card {
+        padding: 1rem;
+    }
+
+    .event_card img {
+        height: 250px;
+    }
+
+    .event_card h2 {
+        font-size: 1.4rem;
+    }
+
+    .event_card h3 {
+        font-size: 1rem;
+    }
+
+    .event_card>p {
+        font-size: 0.95rem;
+        line-height: 1.6;
+    }
+
+    .event_card h4 {
+        font-size: 0.9rem;
+        padding: 0.4rem 1rem;
+    }
+}
+
+/* No image placeholder */
+.event_card img:not([src]) {
+    background: var(--gold-light);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--gold-primary);
+    font-size: 1rem;
+    font-weight: 500;
+}
+
+.event_card img:not([src])::after {
+    content: "لا توجد صورة للفعالية";
+    padding: 1rem;
+}
+
+/* Edit/Delete buttons for organizers */
+.event-actions {
+    margin-top: 2rem;
+    padding-top: 1.5rem;
+    border-top: 1px solid var(--gold-secondary);
+    display: flex;
+    gap: 1rem;
+}
+
+.event-actions a,
+.event-actions button {
+    padding: 0.7rem 1.2rem;
+    border-radius: 6px;
+    font-size: 0.9rem;
+    font-weight: 500;
+    text-decoration: none;
+    border: none;
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+
+.event-actions a {
+    background: var(--gold-primary);
+    color: var(--white);
+}
+
+.event-actions a:hover {
+    background: var(--dark-brown);
+    transform: translateY(-1px);
+}
+
+.event-actions form {
+    margin: 0;
+}
+
+.event-actions button {
+    background: #DC2626;
+    color: var(--white);
+}
+
+.event-actions button:hover {
+    background: #991B1B;
+    transform: translateY(-1px);
+}
+
+@media (max-width: 480px) {
+    .event-actions {
+        flex-direction: column;
+    }
+
+    .event-actions a,
+    .event-actions button {
+        width: 100%;
+        text-align: center;
+    }
+}

@@ -1,7 +1,8 @@
 {% extends 'base.html' %}
+{% load static %}
 
 {% block styles %}
-
+<link rel="stylesheet" href="{% static 'events/css/event.css' %}">
 {% endblock styles%}
 
 {% block title %}
@@ -15,23 +16,66 @@
         {% if event.event_img %}
         <img src="{{ event.event_img.url }}" alt="صورة الفعالية">
         {% endif %}
+
         <h2>{{ event.title }}</h2>
-        <h3>نوع الفعالية: {{ event.activity_type }}</h3>
-        <p> وصف الفعالية: {{ event.description }}</p>
-        <h3>المكان: {{ event.location }}</h3>
-        <p>الوقت:  {{event.starting}}</p>
-        {% if event.is_recusive %}
+
+        <span class="activity-type">{{ event.activity_type }}</span>
+
+        <div class="event-info">
+            <div class="event-info-item">
+                <div class="event-info-label">نوع الفعالية:</div>
+                <div class="event-info-value">{{ event.activity_type }}</div>
+            </div>
+
+            <div class="event-info-item">
+                <div class="event-info-label">المكان:</div>
+                <div class="event-info-value">
+                    <a href="{% url 'location' event.location.name %}" class="location-link">
+                        {{ event.location }}
+                    </a>
+                </div>
+            </div>
+
+            <div class="event-info-item">
+                <div class="event-info-label">تاريخ البدء:</div>
+                <div class="event-info-value">{{ event.starting }}</div>
+            </div>
+        </div>
+
+        <h3>وصف الفعالية</h3>
+        <p>{{ event.description }}</p>
+
+        {% if event.days.all %}
+        <div class="days-display">
+            <h4>أيام الدورة:</h4>
+            <ul class="days-list-simple">
+                {% for day in event.days.all %}
+                <li class="day-item-simple">
+                    {{ day.name }}
+                    {% if day.get_day_display %}
+                    <small>({{ day.get_day_display }})</small>
+                    {% endif %}
+                </li>
+                {% endfor %}
+            </ul>
+        </div>
+        {% endif %}
+        {% if event.is_recursive %}
         <h4>حدث دوري</h4>
         {% else %}
         <h4>حدث لمرة واحدة</h4>
         {% endif %}
+
+        <div class="event-actions">
+            <a href="{% url 'edit_event' event.title %}">تعديل الفعالية</a>
+            <form action="{% url 'delete_event' event.title %}" method="post">
+                {% csrf_token %}
+                <button type="submit">حذف الفعالية</button>
+            </form>
+        </div>
     </div>
-    <br>
-    <button><a href="{% url 'edit_event' event.title %}">تعديل الفعالية</a></button>
-    <form action="{% url 'delete_event' event.title %}" method="post">
-        {% csrf_token %}
-        <button type="submit">حذف الفعالية</button>
-    </form>
+</div>
+
     {% empty %}
     <p>ليس لديك دورات قائمة حاليا.</p>
     <p><a href="{% url 'add_event'%}">إضافة دورة.</a></p>

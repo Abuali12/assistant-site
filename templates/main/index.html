@@ -1,25 +1,34 @@
 {% extends 'base.html' %}
+{% load static %}
 
 {% block title %}
 الرئيسية
 {% endblock title %}
 
+{% block styles %}
+<link rel="stylesheet" href="{% static 'main/css/index.css' %}">
+
+{% endblock styles %}
+
 {% block content %}
-<ul>
-    <li><a href="{% url 'books' %}">
-        <img src="{{ book.image.url }}" alt="book cover">
-        <h2>books</h2>
-    </a>
-    </li>
-    <li><a href="{% url 'events' %}">
-            <img src="{{ book.image.url }}" alt="book cover">
-            <h2>events</h2>
-        </a>
-    </li>
-    <li><a href="{% url 'locations' %}">
-            <img src="{{ book.image.url }}" alt="book cover">
-            <h2>locations</h2>
-        </a>
-    </li>
-</ul>
+<div class="container">
+    <ul>
+        <li><a href="{% url 'books' %}">
+                <img src="{% static 'main/imgs/book.png' %}" alt="الكتب">
+                <h2>الكتب</h2>
+            </a>
+        </li>
+        <li><a href="{% url 'events' %}">
+                <img src="{% static 'main/imgs/event.jpg' %}" alt="الدورات">
+                <h2>الدورات</h2>
+            </a>
+        </li>
+        <li><a href="{% url 'locations' %}">
+                <img src="{% static 'main/imgs/map.png' %}" alt="المواقع">
+                <h2>المساجد</h2>
+            </a>
+        </li>
+        </ul>
+</div>
+
 {% endblock content %}

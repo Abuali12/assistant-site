@@ -2,7 +2,7 @@
 {% load static %}
 
 {% block styles %}
-
+<link rel="stylesheet" href="{% static 'books/css/forms.css' %}">
 {% endblock styles%}
 
 {% block title %}
@@ -10,12 +10,12 @@
 {% endblock title%}
 
 {% block content %}
-<div class="container">
+<div class="form-container">
+    <h2>تعديل {{ book.title }}</h2>
     <form method="post" enctype="multipart/form-data">
         {% csrf_token %}
         {{form.as_p}}
         <button type="submit">تعديل</button>
-
     </form>
 </div>
 

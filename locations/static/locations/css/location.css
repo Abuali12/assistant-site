@@ -1,0 +1,269 @@
+/* location.css - Individual location page styling */
+.container {
+    max-width: 1000px;
+    margin: 2rem auto;
+    padding: 0 1rem;
+}
+
+/* Map styling */
+#map {
+    border: 3px solid var(--gold-primary);
+    border-radius: 12px;
+    margin-bottom: 2rem;
+    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.08);
+    height: 350px !important;
+    /* Override inline style */
+}
+
+/* Location card - styled definition list */
+.location_card {
+    background: var(--white);
+    border: 2px solid var(--gold-primary);
+    border-radius: 12px;
+    padding: 2rem;
+    margin-bottom: 2rem;
+    box-shadow: 0 5px 20px rgba(0, 0, 0, 0.05);
+    display: grid;
+    grid-template-columns: auto 1fr;
+    gap: 1rem 1.5rem;
+}
+
+.location_card dt {
+    color: var(--dark-brown);
+    font-weight: 600;
+    font-size: 1.1rem;
+    text-align: left;
+    padding-left: 1rem;
+    border-left: 3px solid var(--gold-primary);
+}
+
+.location_card dd {
+    color: var(--text-dark);
+    font-size: 1rem;
+    margin: 0;
+    padding: 0.2rem 0;
+    line-height: 1.5;
+}
+
+.location_card dd:empty::after {
+    content: "غير متوفر";
+    color: #9CA3AF;
+    font-style: italic;
+}
+
+/* Horizontal rule */
+hr {
+    border: none;
+    height: 1px;
+    background: linear-gradient(90deg, transparent, var(--gold-primary), transparent);
+    margin: 2.5rem 0;
+}
+
+/* Location events section */
+.location_events {
+    background: var(--white);
+    border: 2px solid var(--gold-primary);
+    border-radius: 12px;
+    padding: 2rem;
+    margin-top: 2rem;
+}
+
+.location_events h3 {
+    color: var(--dark-brown);
+    font-size: 1.5rem;
+    margin-bottom: 1.5rem;
+    padding-bottom: 0.8rem;
+    border-bottom: 2px solid var(--gold-secondary);
+    text-align: center;
+}
+
+/* Events list styling */
+.location_events dl {
+    background: var(--gold-light);
+    border-radius: 10px;
+    padding: 1.5rem;
+    margin-bottom: 1.5rem;
+    border-right: 3px solid var(--gold-primary);
+    transition: all 0.2s ease;
+}
+
+.location_events dl:hover {
+    transform: translateX(-5px);
+    box-shadow: 0 5px 15px rgba(212, 175, 55, 0.1);
+}
+
+.location_events dt {
+    color: var(--dark-brown);
+    font-weight: 600;
+    font-size: 1rem;
+    margin-bottom: 0.3rem;
+}
+
+.location_events dd {
+    color: var(--text-dark);
+    font-size: 1rem;
+    margin: 0 0 1rem 0;
+    line-height: 1.5;
+}
+
+.location_events dd:last-child {
+    margin-bottom: 0;
+}
+
+.location_events a {
+    color: var(--gold-primary);
+    text-decoration: none;
+    font-weight: 500;
+    transition: all 0.2s ease;
+}
+
+.location_events a:hover {
+    color: var(--dark-brown);
+    text-decoration: underline;
+}
+
+/* Remove the <br> spacing between events */
+.location_events br {
+    display: none;
+}
+
+/* No events message */
+.location_events:empty::before {
+    content: "لا توجد دورات حالياً في هذا الموقع";
+    display: block;
+    text-align: center;
+    color: var(--gold-primary);
+    padding: 2rem;
+    font-size: 1.1rem;
+    font-style: italic;
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+    .container {
+        padding: 1rem;
+        margin: 1rem auto;
+    }
+
+    #map {
+        height: 300px !important;
+    }
+
+    .location_card,
+    .location_events {
+        padding: 1.5rem;
+    }
+
+    .location_card {
+        grid-template-columns: 1fr;
+        gap: 0.8rem;
+    }
+
+    .location_card dt {
+        border-left: none;
+        border-bottom: 2px solid var(--gold-secondary);
+        padding-left: 0;
+        padding-bottom: 0.3rem;
+        margin-bottom: 0.2rem;
+    }
+
+    .location_events dl {
+        padding: 1.2rem;
+    }
+
+    .location_events h3 {
+        font-size: 1.3rem;
+    }
+}
+
+@media (max-width: 480px) {
+    #map {
+        height: 250px !important;
+    }
+
+    .location_card,
+    .location_events {
+        padding: 1.2rem;
+    }
+
+    .location_card dt,
+    .location_card dd {
+        font-size: 0.95rem;
+    }
+
+    .location_events h3 {
+        font-size: 1.2rem;
+    }
+
+    .location_events dt,
+    .location_events dd {
+        font-size: 0.95rem;
+    }
+}
+
+/* Map popup customization */
+.leaflet-popup-content-wrapper {
+    border: 2px solid var(--gold-primary) !important;
+    border-radius: 8px !important;
+}
+
+.leaflet-popup-content {
+    color: var(--dark-brown) !important;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif !important;
+}
+
+.leaflet-popup-content b {
+    color: var(--gold-primary) !important;
+}
+
+/* Animation for page elements */
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.location_card,
+.location_events h3,
+.location_events dl {
+    animation: fadeIn 0.5s ease-out;
+}
+
+.location_events dl:nth-child(1) {
+    animation-delay: 0.1s;
+}
+
+.location_events dl:nth-child(2) {
+    animation-delay: 0.2s;
+}
+
+.location_events dl:nth-child(3) {
+    animation-delay: 0.3s;
+}
+
+/* Contact number special styling */
+.location_card dt:contains("رقم التواصل")+dd {
+    direction: ltr;
+    text-align: right;
+    font-family: monospace;
+    font-size: 1.1rem;
+    color: var(--dark-brown);
+    font-weight: 500;
+}
+
+/* Empty events state */
+.location_events:has(> :only-child:is(h3))::after {
+    content: "لا توجد دورات حالياً";
+    display: block;
+    text-align: center;
+    color: var(--gold-primary);
+    padding: 2rem;
+    font-style: italic;
+    grid-column: 1 / -1;
+}

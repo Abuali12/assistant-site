@@ -1,0 +1,155 @@
+/* Lesson form specific styling */
+/* All the general form styles from forms.css apply automatically */
+
+/* File upload specific styling for audio/video */
+input[type="file"][accept*="audio"] {
+    border-color: #3B82F6;
+    background: rgba(59, 130, 246, 0.05);
+}
+
+input[type="file"][accept*="video"] {
+    border-color: #8B5CF6;
+    background: rgba(139, 92, 246, 0.05);
+}
+
+/* File upload button colors */
+input[type="file"][accept*="audio"]::file-selector-button {
+    background: #3B82F6;
+}
+
+input[type="file"][accept*="video"]::file-selector-button {
+    background: #8B5CF6;
+}
+
+/* Help text for media files */
+.media-helptext {
+    display: block;
+    color: #6B7280;
+    font-size: 0.85rem;
+    margin-top: 0.5rem;
+    padding: 0.5rem;
+    background: #F9FAFB;
+    border-radius: 4px;
+    border-left: 3px solid var(--gold-primary);
+}
+
+/* Order field specific */
+input[type="number"] {
+    width: 120px;
+}
+
+/* Content and extra textareas */
+textarea[name="content"],
+textarea[name="extra"] {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    line-height: 1.6;
+}
+
+/* Character counter for textareas */
+.char-counter {
+    display: block;
+    text-align: left;
+    font-size: 0.8rem;
+    color: #6B7280;
+    margin-top: 0.3rem;
+}
+
+/* Preview for existing media */
+.media-preview {
+    margin-top: 1rem;
+    padding: 1rem;
+    background: var(--gold-light);
+    border-radius: 8px;
+    border: 1px solid var(--gold-secondary);
+}
+
+.media-preview h4 {
+    color: var(--dark-brown);
+    margin-bottom: 0.5rem;
+    font-size: 1rem;
+}
+
+.media-preview audio,
+.media-preview video {
+    width: 100%;
+    margin-top: 0.5rem;
+    border-radius: 6px;
+}
+
+/* Form layout for lesson-specific fields */
+.field-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1rem;
+    margin-bottom: 1.5rem;
+}
+
+@media (max-width: 768px) {
+    .field-row {
+        grid-template-columns: 1fr;
+        gap: 1.5rem;
+    }
+}
+
+/* Book selector styling */
+select[name="book"] {
+    background: var(--gold-light);
+    font-weight: 500;
+}
+
+/* Form instructions specific to lessons */
+.lesson-instructions {
+    background: linear-gradient(135deg, var(--gold-light) 0%, transparent 100%);
+    padding: 1rem;
+    border-radius: 8px;
+    margin-bottom: 1.5rem;
+    border-right: 3px solid var(--gold-primary);
+}
+
+.lesson-instructions h3 {
+    color: var(--dark-brown);
+    font-size: 1.1rem;
+    margin-bottom: 0.5rem;
+}
+
+.lesson-instructions ul {
+    padding-right: 1.5rem;
+    margin: 0;
+}
+
+.lesson-instructions li {
+    color: var(--text-dark);
+    font-size: 0.9rem;
+    line-height: 1.5;
+    margin-bottom: 0.3rem;
+}
+
+/* File size warnings */
+.file-size-warning {
+    color: #D97706;
+    font-size: 0.85rem;
+    margin-top: 0.3rem;
+    padding: 0.3rem 0.5rem;
+    background: rgba(217, 119, 6, 0.1);
+    border-radius: 4px;
+    display: inline-block;
+}
+
+/* Form actions (save/cancel) */
+.form-actions {
+    display: flex;
+    gap: 1rem;
+    margin-top: 2rem;
+    padding-top: 1rem;
+    border-top: 1px solid #E5E7EB;
+}
+
+.form-actions button[type="submit"] {
+    flex: 2;
+}
+
+@media (max-width: 480px) {
+    .form-actions {
+        flex-direction: column;
+    }
+}

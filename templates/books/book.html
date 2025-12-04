@@ -19,7 +19,6 @@
         <hr>
         {% for lesson in lessons %}
         <h6><a href="#{{lesson.title}}">{{ lesson.title }}</a>
-        <span><a href="{% url 'edit_lesson' lesson.title %}">تعديل</a></span>
         </h6>
         {% endfor %}
         {% else %}
@@ -38,27 +37,6 @@
             {% for lesson in lessons %}
             <p id="{{lesson.title}}"><a href="{% url 'lesson' book.title lesson.title %}">{{lesson.content}}</a></p>
             {% endfor %}
-    
-            <!-- {% for voice, lines in group %}
-    
-            {% for line in lines %}
-    
-            {% if line.is_header %}
-            <h3 id="line-{{line.id}}">{{ line.line }}</h3>
-            {% else %}
-            <p class="book-line">{{line.order}}- {{ line.line }}</p>
-            {% endif %}
-    
-            {% endfor %}
-    
-            {% if voice %}
-            <audio controls>
-                <source src="{{ voice.audio.url }}" type="audio/mpeg">
-                Your browser does not support the audio tag.
-            </audio>
-            {% endif %}
-    
-            {% endfor %} -->
         </div>
     </main>
     

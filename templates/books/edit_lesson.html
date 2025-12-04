@@ -2,7 +2,8 @@
 {% load static %}
 
 {% block styles %}
-
+<link rel="stylesheet" href="{% static 'books/css/forms.css' %}">
+<link rel="stylesheet" href="{% static 'books/css/lessons_form.css' %}">
 {% endblock styles%}
 
 {% block title %}
@@ -10,11 +11,37 @@
 {% endblock title%}
 
 {% block content %}
-<div class="container">
+<div class="form-container">
+    <h2>تعديل {{ lesson.title }}</h2>
+
     <form method="post" enctype="multipart/form-data">
         {% csrf_token %}
-        {{form.as_p}}
-        <button type="submit">تعديل</button>
+
+        <div class="field-row">
+            <!-- This will automatically style the fields based on the form -->
+
+        </div>
+        {{ form.as_p }}
+        <!-- Media preview if editing -->
+        {% if form.instance.audio or form.instance.video %}
+        <div class="media-preview">
+            <h4>الوسائط الحالية:</h4>
+            {% if form.instance.audio %}
+            <audio controls>
+                <source src="{{ form.instance.audio.url }}">
+            </audio>
+            {% endif %}
+            {% if form.instance.video %}
+            <video controls width="100%">
+                <source src="{{ form.instance.video.url }}">
+            </video>
+            {% endif %}
+        </div>
+        {% endif %}
+
+        <div class="form-actions">
+            <button type="submit">حفظ الدرس</button>
+        </div>
     </form>
 </div>
 {% endblock content %}

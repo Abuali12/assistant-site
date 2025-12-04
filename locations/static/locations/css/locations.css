@@ -1,0 +1,414 @@
+/* locations.css - Enhanced map page styling */
+.container {
+    max-width: 1400px;
+    margin: 0 auto;
+    padding: 2rem 1rem;
+}
+
+/* Filters styling */
+.filters {
+    background: linear-gradient(135deg, var(--white) 0%, var(--gold-light) 100%);
+    border: 2px solid var(--gold-primary);
+    border-radius: 12px;
+    padding: 0.5rem;
+    margin-bottom: 2rem;
+    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.05);
+}
+
+.filters form {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 0.1rem;
+    align-items: end;
+}
+
+.filters label {
+    display: block;
+    color: var(--dark-brown);
+    font-weight: 600;
+    margin-bottom: 0.5rem;
+    font-size: 0.95rem;
+}
+
+.filters input {
+    width: 100%;
+    padding: 0.7rem 0.2rem;
+    border: 2px solid var(--gold-secondary);
+    border-radius: 8px;
+    background: var(--white);
+    color: var(--text-dark);
+    font-size: 1rem;
+    transition: all 0.2s ease;
+}
+
+.filters input:focus {
+    outline: none;
+    border-color: var(--gold-primary);
+    box-shadow: 0 0 0 3px rgba(212, 175, 55, 0.1);
+}
+
+.filters button {
+    grid-column: 1 / -1;
+    justify-self: center;
+    padding: 0.8rem 2rem;
+    background: linear-gradient(135deg, var(--gold-primary) 0%, var(--gold-secondary) 100%);
+    color: var(--white);
+    border: none;
+    border-radius: 8px;
+    font-size: 1rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    margin-top: 0.5rem;
+    min-width: 150px;
+}
+
+.filters button[type="submit"]:hover {
+    background: linear-gradient(135deg, var(--dark-brown) 0%, var(--gold-primary) 100%);
+    transform: translateY(-2px);
+    box-shadow: 0 5px 15px rgba(212, 175, 55, 0.2);
+}
+
+.filters button[type="submit"]::before {
+    content: "🔍";
+    margin-left: 0.5rem;
+}
+
+/* Map container styling */
+#map {
+    border: 3px solid var(--gold-primary);
+    border-radius: 12px;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+    margin-bottom: 2rem;
+    position: relative;
+    z-index: 1;
+    height: 500px !important;
+    /* Override inline style for better control */
+}
+
+/* Customize Leaflet map controls */
+.leaflet-control-zoom a {
+    background: var(--white) !important;
+    color: var(--dark-brown) !important;
+    border: 1px solid var(--gold-primary) !important;
+}
+
+.leaflet-control-attribution {
+    background: rgba(255, 255, 255, 0.9) !important;
+    color: var(--text-dark) !important;
+    border-top: 1px solid var(--gold-secondary) !important;
+}
+
+/* Custom marker styling */
+.leaflet-marker-icon {
+    filter: drop-shadow(2px 2px 3px rgba(0, 0, 0, 0.3));
+}
+
+/* Custom popup styling */
+.leaflet-popup-content-wrapper {
+    background: var(--white) !important;
+    border: 2px solid var(--gold-primary) !important;
+    border-radius: 8px !important;
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1) !important;
+}
+
+.leaflet-popup-content {
+    color: var(--dark-brown) !important;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif !important;
+    font-size: 1rem !important;
+    line-height: 1.5 !important;
+    text-align: right !important;
+}
+
+.leaflet-popup-content b {
+    color: var(--gold-primary) !important;
+    display: block;
+    margin-bottom: 0.3rem;
+    font-size: 1.1rem !important;
+}
+
+.leaflet-popup-tip {
+    background: var(--gold-primary) !important;
+}
+
+/* Locations list styling */
+.locations_list {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(350px, 1fr));
+    gap: 1.5rem;
+    margin: 2rem 0;
+}
+
+.locations_list>div {
+    background: var(--white);
+    border: 2px solid var(--gold-primary);
+    border-radius: 10px;
+    padding: 1.5rem;
+    transition: all 0.3s ease;
+    position: relative;
+    overflow: hidden;
+}
+
+.locations_list>div:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 10px 25px rgba(212, 175, 55, 0.15);
+    border-color: var(--gold-secondary);
+}
+
+.locations_list>div::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    right: 0;
+    width: 5px;
+    height: 100%;
+    background: var(--gold-primary);
+}
+
+.locations_list h3 {
+    color: var(--dark-brown);
+    font-size: 1.3rem;
+    margin-bottom: 0.8rem;
+    padding-bottom: 0.5rem;
+    border-bottom: 1px solid var(--gold-secondary);
+}
+
+.locations_list h3 a {
+    color: var(--dark-brown);
+    text-decoration: none;
+    transition: all 0.2s ease;
+}
+
+.locations_list h3 a:hover {
+    color: var(--gold-primary);
+    text-decoration: underline;
+}
+
+.locations_list p {
+    color: var(--text-dark);
+    font-size: 0.95rem;
+    line-height: 1.6;
+    margin: 0.5rem 0;
+}
+
+.locations_list p::before {
+    content: "📍";
+    margin-left: 0.3rem;
+    color: var(--gold-primary);
+}
+
+/* Add location button */
+.add-location {
+    text-align: center;
+    margin-top: 3rem;
+    padding: 2rem;
+    background: linear-gradient(135deg, var(--gold-light) 0%, var(--white) 100%);
+    border: 2px solid var(--gold-primary);
+    border-radius: 12px;
+}
+
+.add-location p {
+    color: var(--text-dark);
+    font-size: 1.1rem;
+    margin: 0;
+    display: inline-block;
+}
+
+.add-location a {
+    display: inline-block;
+    background: linear-gradient(135deg, var(--gold-primary) 0%, var(--gold-secondary) 100%);
+    color: var(--white);
+    text-decoration: none;
+    padding: 0.8rem 1.5rem;
+    border-radius: 8px;
+    font-weight: 600;
+    margin-right: 0.5rem;
+    transition: all 0.2s ease;
+}
+
+.add-location a:hover {
+    background: linear-gradient(135deg, var(--dark-brown) 0%, var(--gold-primary) 100%);
+    transform: translateY(-3px);
+    box-shadow: 0 8px 20px rgba(212, 175, 55, 0.3);
+}
+
+.add-location a::before {
+    content: "＋";
+    font-size: 1.2rem;
+    margin-left: 0.3rem;
+}
+
+/* Map info panel */
+.map-info {
+    position: absolute;
+    top: 10px;
+    left: 10px;
+    background: rgba(255, 255, 255, 0.95);
+    padding: 1rem;
+    border-radius: 8px;
+    border: 2px solid var(--gold-primary);
+    z-index: 1000;
+    max-width: 250px;
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+}
+
+.map-info h4 {
+    color: var(--dark-brown);
+    font-size: 1rem;
+    margin-bottom: 0.5rem;
+}
+
+.map-info p {
+    color: var(--text-dark);
+    font-size: 0.9rem;
+    margin: 0.3rem 0;
+    line-height: 1.4;
+}
+
+/* Location counter */
+.location-counter {
+    position: absolute;
+    bottom: 10px;
+    right: 10px;
+    background: rgba(212, 175, 55, 0.9);
+    color: var(--white);
+    padding: 0.5rem 1rem;
+    border-radius: 20px;
+    font-weight: 600;
+    z-index: 1000;
+    backdrop-filter: blur(5px);
+}
+
+/* Responsive Design */
+@media (max-width: 1024px) {
+    .filters form {
+        grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+    }
+
+    .locations_list {
+        grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+    }
+}
+
+@media (max-width: 768px) {
+    .container {
+        padding: 1rem;
+    }
+
+    .filters {
+        padding: 1.2rem;
+    }
+
+    .filters form {
+        grid-template-columns: 1fr;
+        gap: 1.2rem;
+    }
+
+    #map {
+        height: 400px !important;
+    }
+
+    .locations_list {
+        grid-template-columns: 1fr;
+        gap: 1rem;
+    }
+
+    .add-location {
+        padding: 1.5rem;
+    }
+}
+
+@media (max-width: 480px) {
+    #map {
+        height: 350px !important;
+    }
+
+    .locations_list>div {
+        padding: 1.2rem;
+    }
+
+    .locations_list h3 {
+        font-size: 1.1rem;
+    }
+
+    .add-location p {
+        font-size: 1rem;
+    }
+
+    .add-location a {
+        display: block;
+        margin: 0.5rem 0;
+    }
+}
+
+/* Loading state for map */
+#map.loading {
+    position: relative;
+}
+
+#map.loading::after {
+    content: "جاري تحميل الخريطة...";
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    color: var(--gold-primary);
+    font-weight: 600;
+    background: rgba(255, 255, 255, 0.9);
+    padding: 1rem 2rem;
+    border-radius: 8px;
+    border: 2px solid var(--gold-primary);
+}
+
+/* Animation for location items */
+@keyframes fadeInUp {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.locations_list>div {
+    animation: fadeInUp 0.5s ease-out;
+}
+
+/* Stagger animations */
+.locations_list>div:nth-child(1) {
+    animation-delay: 0.1s;
+}
+
+.locations_list>div:nth-child(2) {
+    animation-delay: 0.2s;
+}
+
+.locations_list>div:nth-child(3) {
+    animation-delay: 0.3s;
+}
+
+.locations_list>div:nth-child(4) {
+    animation-delay: 0.4s;
+}
+
+.locations_list>div:nth-child(5) {
+    animation-delay: 0.5s;
+}
+
+/* No results message */
+.locations_list:empty::after {
+    content: "لم يتم العثور على مواقع تطابق بحثك";
+    display: block;
+    text-align: center;
+    color: var(--gold-primary);
+    font-size: 1.1rem;
+    padding: 3rem;
+    background: var(--gold-light);
+    border: 2px dashed var(--gold-primary);
+    border-radius: 10px;
+    margin: 2rem 0;
+    grid-column: 1 / -1;
+}

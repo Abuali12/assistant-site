@@ -1,7 +1,9 @@
 {% extends 'base.html' %}
+{% load static %}{% load static %}
 
 {% block styles %}
-
+<link rel="stylesheet" href="{% static 'books/css/forms.css' %}">
+<link rel="stylesheet" href="{% static 'events/css/event_form.css' %}">
 {% endblock styles%}
 
 {% block title %}
@@ -9,9 +11,63 @@
 {% endblock title%}
 
 {% block content %}
-<form action="" method="post">
-    {% csrf_token %}
-    {{form.as_p}}
-    <button type="submit">تعديل</button>
-</form>
+<div class="form-container">
+    <h2> تعديل {{event.title}} </h2>
+
+    <form method="post" enctype="multipart/form-data">
+        {% csrf_token %}
+
+        <!-- Basic Information Section -->
+        <div class="form-section">
+            <h3>معلومات أساسية</h3>
+            <p>{{ form.title.label_tag }}{{ form.title }}</p>
+            <p>{{ form.description.label_tag }}{{ form.description }}</p>
+            <p>{{ form.teacher.label_tag }}{{ form.teacher }}</p>
+        </div>
+
+        <!-- Event Details Section -->
+        <div class="form-section">
+            <h3>تفاصيل الدورة</h3>
+            <p>{{ form.location.label_tag }}{{ form.location }}</p>
+            <p>{{ form.activity_type.label_tag }}{{ form.activity_type }}</p>
+        </div>
+
+        <!-- Schedule Section -->
+        <div class="form-section">
+            <h3>الجدول الزمني</h3>
+            <div class="date-range">
+                <p>{{ form.starting.label_tag }}{{ form.starting }}</p>
+                <p>{{ form.ending.label_tag }}{{ form.ending }}</p>
+            </div>
+
+            <fieldset class="checkbox-group">
+                <legend>{{ form.days.label }}</legend>
+                {{ form.days }}
+            </fieldset>
+        </div>
+
+        <!-- Organizer Section -->
+        <div class="form-section">
+            <h3>معلومات المنظم</h3>
+            <p>{{ form.organizer.label_tag }}{{ form.organizer }}</p>
+        </div>
+
+        <!-- Additional Options -->
+        <div class="form-section">
+            <h3>خيارات إضافية</h3>
+            <div class="field-boolean">
+                {{ form.is_recusive.label_tag }}{{ form.is_recusive }}
+                {% if form.is_recusive.help_text %}
+                <span class="helptext">{{ form.is_recusive.help_text }}</span>
+                {% endif %}
+            </div>
+            <p>{{ form.event_img.label_tag }}{{ form.event_img }}</p>
+        </div>
+
+        <button type="submit" class="event-form-submit">
+            تعديل الدورة
+        </button>
+        <a href="{% url 'events' %}" class="event-form-cancel">إلغاء</a>
+    </form>
+</div>
 {% endblock content %}

@@ -6,7 +6,7 @@
 {% endblock title%}
 
 {% block styles %}
-<link rel="stylesheet" href="{% static 'books/css/index_style.css' %}">
+<link rel="stylesheet" href="{% static 'books/css/books_style.css' %}">
 {% endblock styles %}
 
 {% block content %}
@@ -23,8 +23,8 @@
                 </h2>
             </a>
 
-            <h3>المؤلف:{{ book.author }}</h3>
-            <h4> يشرحه:{{book.teacher}} </h4>
+            <h3>المؤلف: {{ book.author }}</h3>
+            <h4> يشرحه: {{book.teacher}} </h4>
             <div>
                 <p> {{book.description}} </p>
             </div>

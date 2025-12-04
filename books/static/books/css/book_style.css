@@ -1,46 +1,34 @@
-/* books/css/book_style.css */
-:root {
-    --gold-primary: #D4AF37;
-    --gold-secondary: #F9D875;
-    --gold-light: #FFF8E7;
-    --white: #FFFFFF;
-    --cream: #FFFDF0;
-    --dark-brown: #5D4037;
-    --text-dark: #2C1810;
-    --shadow: rgba(212, 175, 55, 0.2);
-}
-
+/* books/book_style.css - Updated for lessons sidebar */
 .content {
     display: flex;
     min-height: 80vh;
-    gap: 1.5rem;
+    gap: 2rem;
     position: relative;
     flex-direction: row-reverse;
-    /* This reverses the order for RTL */
 }
 
-/* Sidebar - FIXED TO LEFT (visually) but right in RTL flow */
+/* Sidebar/Dictionary Styles */
 aside {
-    width: 250px;
+    width: 320px;
     background: linear-gradient(135deg, var(--white) 0%, var(--gold-light) 100%);
     border: 2px solid var(--gold-primary);
     border-radius: 15px;
     padding: 1.5rem;
     box-shadow: 0 8px 25px var(--shadow);
+    transition: all 0.3s ease;
     position: sticky;
     top: 2rem;
     height: fit-content;
     max-height: 80vh;
     overflow-y: auto;
     flex-shrink: 0;
-    /* Prevent shrinking */
 }
 
 aside h2 {
     color: var(--dark-brown);
     text-align: center;
-    margin-bottom: 1rem;
-    font-size: 1.4rem;
+    margin-bottom: 1.5rem;
+    font-size: 1.5rem;
     position: relative;
     padding-bottom: 0.5rem;
 }
@@ -50,45 +38,64 @@ aside h2::after {
     position: absolute;
     bottom: 0;
     right: 50%;
-    /* Changed to right for RTL */
     transform: translateX(50%);
-    /* Adjusted for RTL */
-    width: 80px;
+    width: 100px;
     height: 2px;
     background: linear-gradient(90deg, transparent, var(--gold-primary), transparent);
 }
 
-aside hr {
+/* Add lesson button styling */
+
+hr {
     border: none;
     height: 1px;
     background: linear-gradient(90deg, transparent, var(--gold-primary), transparent);
-    margin: 1rem 0;
+    margin: 1.5rem 0;
 }
 
+/* Lesson items styling */
 aside h6 {
     margin: 0.8rem 0;
+    padding: 0.5rem;
+    border-radius: 8px;
+    transition: all 0.3s ease;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background: rgba(255, 255, 255, 0.5);
 }
 
-aside a {
+aside h6:hover {
+    background: rgba(212, 175, 55, 0.1);
+    transform: translateX(-5px);
+}
+
+aside h6 a {
     color: var(--text-dark);
     text-decoration: none;
     font-size: 0.95rem;
     line-height: 1.5;
-    padding: 0.3rem 0.8rem;
-    border-radius: 8px;
-    display: block;
+    flex: 1;
     transition: all 0.3s ease;
-    border-right: 3px solid transparent;
-    /* Changed to border-right for RTL */
 }
 
-aside a:hover {
-    background-color: rgba(212, 175, 55, 0.1);
+aside h6 a:hover {
     color: var(--gold-primary);
-    border-right-color: var(--gold-primary);
-    /* Changed to border-right for RTL */
-    transform: translateX(-5px);
-    /* Reverse the direction for RTL */
+}
+
+/* Edit button styling */
+
+
+
+/* Empty state in sidebar */
+aside h6:empty::before,
+aside h6:contains("دروس جديدة") {
+    color: var(--gold-primary);
+    font-style: italic;
+    opacity: 0.8;
+    text-align: center;
+    display: block;
+    width: 100%;
 }
 
 /* Main Content */
@@ -100,7 +107,6 @@ main {
     padding: 2rem;
     box-shadow: 0 8px 25px var(--shadow);
     min-width: 0;
-    /* Allow content to shrink properly */
 }
 
 .book-title {
@@ -121,85 +127,187 @@ main {
     font-size: 1.5rem;
 }
 
-/* Content Styles */
+/* Lessons content styling */
 .group-block {
     line-height: 2;
     font-size: 1.1rem;
 }
 
-.group-block h3 {
-    color: var(--dark-brown);
+.group-block p {
     background: linear-gradient(135deg, var(--gold-light) 0%, transparent 100%);
-    padding: 1rem 1.5rem;
-    border-radius: 10px;
-    margin: 2rem 0 1rem 0;
     border-right: 4px solid var(--gold-primary);
-    /* Changed to border-right for RTL */
-    font-size: 1.3rem;
+    padding: 1.5rem;
+    border-radius: 10px;
+    margin: 1.5rem 0;
+    transition: all 0.3s ease;
     position: relative;
 }
 
-.group-block h3::before {
-    content: "◈";
-    color: var(--gold-primary);
-    margin-left: 0.5rem;
-    /* Changed to margin-left for RTL */
-    font-size: 1rem;
+.group-block p:hover {
+    transform: translateX(-5px);
+    box-shadow: 0 5px 20px rgba(212, 175, 55, 0.2);
+    border-right-color: var(--gold-secondary);
 }
 
-.book-line {
+.group-block a {
     color: var(--text-dark);
-    margin: 1rem 0;
-    padding: 0.5rem 1rem;
-    border-radius: 8px;
+    text-decoration: none;
+    display: block;
     transition: all 0.3s ease;
-    text-align: justify;
 }
 
-.book-line:hover {
-    background-color: var(--gold-light);
-    padding-right: 1.5rem;
-    /* Changed to padding-right for RTL */
-    border-right: 3px solid var(--gold-secondary);
-    /* Changed to border-right for RTL */
-}
-
-.book-line::before {
-    content: "•";
+.group-block a:hover {
     color: var(--gold-primary);
-    margin-left: 0.5rem;
-    /* Changed to margin-left for RTL */
-    font-weight: bold;
 }
 
-/* Audio Player */
-audio {
-    width: 100%;
-    margin: 1.5rem 0;
-    border-radius: 25px;
-    background: var(--gold-light);
-    border: 1px solid var(--gold-primary);
+.group-block p::before {
+    position: absolute;
+    top: 1.5rem;
+    right: -1.5rem;
+    font-size: 1.2rem;
+    background: var(--white);
+    padding: 0.3rem;
+    border-radius: 50%;
+    border: 2px solid var(--gold-primary);
+    transform: translateX(50%);
 }
 
-audio::-webkit-media-controls-panel {
-    background: var(--gold-light);
+/* Decorative elements */
+aside::before {
+    content: "";
+    position: absolute;
+    top: 15px;
+    left: 15px;
+    width: 20px;
+    height: 20px;
+    border-top: 2px solid var(--gold-primary);
+    border-left: 2px solid var(--gold-primary);
+    border-radius: 5px 0 0 0;
+    opacity: 0.7;
 }
 
-/* Simple Mobile Responsive */
+aside::after {
+    content: "";
+    position: absolute;
+    bottom: 15px;
+    right: 15px;
+    width: 20px;
+    height: 20px;
+    border-bottom: 2px solid var(--gold-primary);
+    border-right: 2px solid var(--gold-primary);
+    border-radius: 0 0 5px 0;
+    opacity: 0.7;
+}
+
+/* Scroll behavior */
+html {
+    scroll-behavior: smooth;
+}
+
+/* Highlight active lesson */
+.group-block p:target {
+    background: linear-gradient(135deg, rgba(212, 175, 55, 0.2) 0%, transparent 100%);
+    border-right: 4px solid var(--dark-brown);
+    animation: highlight 1s ease;
+}
+
+@keyframes highlight {
+    0% {
+        background-color: rgba(212, 175, 55, 0.4);
+    }
+
+    100% {
+        background-color: rgba(212, 175, 55, 0.2);
+    }
+}
+
+/* Responsive Design */
+@media (max-width: 1024px) {
+    aside {
+        width: 280px;
+    }
+}
+
 @media (max-width: 768px) {
     .content {
         flex-direction: column;
-        /* Stack vertically on mobile */
     }
 
     aside {
         width: 100%;
         position: static;
         max-height: 300px;
+        order: 2;
+    }
+
+    main {
+        order: 1;
+    }
+
+    .group-block p::before {
+        right: -1rem;
     }
 }
 
-/* Smooth scrolling */
-html {
-    scroll-behavior: smooth;
+@media (max-width: 480px) {
+    main {
+        padding: 1rem;
+    }
+
+    .book-title {
+        font-size: 1.8rem;
+    }
+
+    .book-title::before,
+    .book-title::after {
+        display: none;
+    }
+
+    aside h6 {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 0.5rem;
+    }
+
+    aside h6 span {
+        align-self: flex-end;
+    }
+
+    .group-block p {
+        padding: 1rem;
+    }
+}
+
+/* Animation */
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.group-block p {
+    animation: fadeIn 0.5s ease-out;
+}
+
+/* Stagger animations */
+.group-block p:nth-child(1) {
+    animation-delay: 0.1s;
+}
+
+.group-block p:nth-child(2) {
+    animation-delay: 0.2s;
+}
+
+.group-block p:nth-child(3) {
+    animation-delay: 0.3s;
+}
+
+.group-block p:nth-child(4) {
+    animation-delay: 0.4s;
 }

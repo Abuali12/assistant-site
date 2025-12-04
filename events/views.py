@@ -32,6 +32,7 @@ def add_event(request):
             event= form.save(commit=False)
             event.organizer= request.user
             profile.is_organizer= True
+            profile.save()
             event.save()
             return redirect('events')
     else:

@@ -1,0 +1,370 @@
+/* lesson.css - Styling for individual lesson pages */
+.container {
+    max-width: 800px;
+    margin: 0 auto;
+    padding: 2rem;
+    background: linear-gradient(135deg, var(--white) 0%, var(--gold-light) 100%);
+    border: 3px solid var(--gold-primary);
+    border-radius: 20px;
+    box-shadow: 0 15px 35px var(--shadow);
+    position: relative;
+    overflow: hidden;
+}
+
+/* Decorative corner elements */
+.container::before {
+    content: "";
+    position: absolute;
+    top: 15px;
+    right: 15px;
+    width: 25px;
+    height: 25px;
+    border-top: 2px solid var(--gold-primary);
+    border-right: 2px solid var(--gold-primary);
+    border-radius: 0 8px 0 0;
+}
+
+.container::after {
+    content: "";
+    position: absolute;
+    bottom: 15px;
+    left: 15px;
+    width: 25px;
+    height: 25px;
+    border-bottom: 2px solid var(--gold-primary);
+    border-left: 2px solid var(--gold-primary);
+    border-radius: 0 0 0 8px;
+}
+
+/* Book title */
+.container h2 {
+    color: var(--dark-brown);
+    text-align: center;
+    font-size: 2rem;
+    margin-bottom: 1rem;
+    padding-bottom: 0.5rem;
+    border-bottom: 2px solid var(--gold-secondary);
+    position: relative;
+}
+
+
+/* Lesson title */
+.container h3 {
+    color: var(--gold-primary);
+    text-align: center;
+    font-size: 1.8rem;
+    margin: 1.5rem 0;
+    padding: 1rem;
+    background: linear-gradient(135deg, rgba(212, 175, 55, 0.1) 0%, transparent 100%);
+    border-radius: 10px;
+    border-right: 4px solid var(--gold-primary);
+    position: relative;
+}
+
+/* Lesson content */
+.container>p {
+    color: var(--text-dark);
+    font-size: 1.2rem;
+    line-height: 1.8;
+    text-align: justify;
+    margin: 2rem 0;
+    padding: 1.5rem;
+    background: var(--white);
+    border-radius: 10px;
+    border: 1px solid var(--gold-secondary);
+    box-shadow: 0 5px 15px rgba(212, 175, 55, 0.1);
+}
+
+hr {
+    border: none;
+    height: 2px;
+    background: linear-gradient(90deg, transparent, var(--gold-primary), transparent);
+    margin: 2rem 0;
+}
+
+/* Explanation section */
+dt {
+    color: var(--dark-brown);
+    font-weight: bold;
+    font-size: 1.3rem;
+    margin: 1.5rem 0 0.5rem 0;
+    padding-right: 0.5rem;
+    border-right: 3px solid var(--gold-primary);
+}
+
+dd {
+    color: var(--text-dark);
+    font-size: 1.1rem;
+    line-height: 1.7;
+    margin: 0 0 1.5rem 2rem;
+    padding: 1rem;
+    background: rgba(255, 255, 255, 0.8);
+    border-radius: 8px;
+    border: 1px solid var(--gold-light);
+}
+
+/* Audio player styling */
+audio {
+    width: 100%;
+    margin: 1.5rem 0;
+    border-radius: 25px;
+    background: var(--gold-light);
+    border: 2px solid var(--gold-primary);
+    box-shadow: 0 5px 15px var(--shadow);
+}
+
+audio::-webkit-media-controls-panel {
+    background: var(--gold-light);
+}
+
+audio::-webkit-media-controls-play-button {
+    background-color: var(--gold-primary);
+    border-radius: 50%;
+}
+
+audio::-webkit-media-controls-current-time-display,
+audio::-webkit-media-controls-time-remaining-display {
+    color: var(--dark-brown);
+    font-weight: bold;
+}
+
+/* Video player styling */
+video {
+    width: 100%;
+    max-height: 500px;
+    margin: 1.5rem 0;
+    border-radius: 15px;
+    border: 3px solid var(--gold-primary);
+    box-shadow: 0 10px 25px var(--shadow);
+    background: #000;
+}
+
+video::-webkit-media-controls-panel {
+    background: rgba(0, 0, 0, 0.7);
+}
+
+/* Organizer controls */
+.container>br+br {
+    display: none;
+}
+
+.container>br+br+span {
+    display: inline-block;
+    margin-top: 2rem;
+}
+
+/* Edit button */
+span a {
+    display: inline-block;
+    background: linear-gradient(135deg, var(--gold-primary) 0%, var(--gold-secondary) 100%);
+    color: var(--white);
+    text-decoration: none;
+    padding: 0.8rem 1.5rem;
+    border-radius: 25px;
+    font-weight: bold;
+    margin-right: 1rem;
+    transition: all 0.3s ease;
+    border: 2px solid transparent;
+}
+
+span a:hover {
+    background: linear-gradient(135deg, var(--dark-brown) 0%, var(--gold-primary) 100%);
+    transform: translateY(-3px);
+    box-shadow: 0 8px 20px var(--shadow);
+    border-color: var(--gold-secondary);
+}
+
+/* Delete form */
+form {
+    display: inline-block;
+    margin-top: 1rem;
+}
+
+form button {
+    background: linear-gradient(135deg, #DC2626 0%, #EF4444 100%);
+    color: var(--white);
+    border: none;
+    padding: 0.8rem 1.5rem;
+    border-radius: 25px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    border: 2px solid transparent;
+    font-size: 1rem;
+}
+
+form button:hover {
+    background: linear-gradient(135deg, #991B1B 0%, #DC2626 100%);
+    transform: translateY(-3px);
+    box-shadow: 0 8px 20px rgba(220, 38, 38, 0.3);
+    border-color: #EF4444;
+}
+
+
+
+/* Media query for better spacing on desktop */
+@media (min-width: 768px) {
+    .container>p {
+        padding: 2rem;
+    }
+
+    dd {
+        margin-left: 3rem;
+        padding: 1.5rem;
+    }
+
+    span a,
+    form button {
+        padding: 1rem 2rem;
+        font-size: 1.1rem;
+    }
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+    .container {
+        padding: 1.5rem;
+        margin: 1rem;
+    }
+
+    .container h2 {
+        font-size: 1.6rem;
+    }
+
+    .container h3 {
+        font-size: 1.4rem;
+        padding: 0.8rem;
+    }
+
+    .container>p {
+        font-size: 1.1rem;
+        padding: 1rem;
+    }
+
+    audio,
+    video {
+        margin: 1rem 0;
+    }
+}
+
+@media (max-width: 480px) {
+    .container {
+        padding: 1rem;
+    }
+
+    .container h2 {
+        font-size: 1.4rem;
+    }
+
+    .container h3 {
+        font-size: 1.2rem;
+    }
+
+    .container h3::before,
+    .container h3::after {
+        display: none;
+    }
+
+    .container h2::after {
+        display: none;
+    }
+
+    dt {
+        font-size: 1.1rem;
+    }
+
+    dd {
+        font-size: 1rem;
+        margin-left: 1rem;
+        padding: 0.8rem;
+    }
+
+    span a,
+    form button {
+        width: 100%;
+        text-align: center;
+        margin: 0.5rem 0;
+        display: block;
+    }
+}
+
+/* Animation */
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.container h2,
+.container h3,
+.container>p,
+dt,
+dd,
+audio,
+video {
+    animation: fadeIn 0.5s ease-out;
+}
+
+/* Stagger animations */
+.container h2 {
+    animation-delay: 0.1s;
+}
+
+.container h3 {
+    animation-delay: 0.2s;
+}
+
+.container>p {
+    animation-delay: 0.3s;
+}
+
+dt {
+    animation-delay: 0.4s;
+}
+
+dd {
+    animation-delay: 0.5s;
+}
+
+audio {
+    animation-delay: 0.6s;
+}
+
+video {
+    animation-delay: 0.7s;
+}
+
+/* Empty state for missing media */
+audio:empty::before,
+video:empty::before {
+    content: "لا يوجد وسائط متاحة";
+    display: block;
+    text-align: center;
+    color: var(--gold-primary);
+    padding: 2rem;
+    font-style: italic;
+}
+
+/* Loading state for media */
+audio.loading,
+video.loading {
+    opacity: 0.7;
+    position: relative;
+}
+
+audio.loading::after,
+video.loading::after {
+    content: "جاري التحميل...";
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    color: var(--gold-primary);
+    font-weight: bold;
+}

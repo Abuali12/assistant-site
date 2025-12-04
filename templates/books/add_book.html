@@ -1,21 +1,21 @@
 {% extends 'base.html' %}
 {% load static %}
 
-{% block styles %}
-
-{% endblock styles%}
-
 {% block title %}
 إضافة كتاب
 {% endblock title%}
 
+{% block styles %}
+<link rel="stylesheet" href="{% static 'books/css/forms.css' %}">
+{% endblock styles%}
+
 {% block content %}
-<div class="container">
-    <form  method="post" enctype="multipart/form-data">
+<div class="form-container">
+    <h2>إضافة كتاب جديد</h2>
+    <form method="post" enctype="multipart/form-data">
         {% csrf_token %}
-        {{form.as_p}}
-        <button type="submit">إضافة</button>
+        {{ form.as_p }}
+        <button type="submit">حفظ الكتاب</button>
     </form>
 </div>
-
 {% endblock content %}

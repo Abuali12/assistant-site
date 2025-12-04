@@ -2,19 +2,52 @@
 {% load static %}
 
 {% block styles %}
-
-{% endblock styles%}
-
-{% block title %}
-إضافة درس
-{% endblock title%}
+<link rel="stylesheet" href="{% static 'books/css/forms.css' %}">
+<link rel="stylesheet" href="{% static 'books/css/lessons_form.css' %}">
+{% endblock %}
 
 {% block content %}
-<div class="container">
+<div class="form-container">
+    <h2>إضافة درس جديد</h2>
+
+    <div class="lesson-instructions">
+        <h3>إرشادات:</h3>
+        <ul>
+            <li>يمكنك إضافة شرح صوتي أو مقطع فيديو للدرس</li>
+            <li>الترتيب يحدد موقع الدرس في الفهرس</li>
+            <li>الشرح الإضافي يظهر في صفحة الدرس فقط</li>
+        </ul>
+    </div>
+
     <form method="post" enctype="multipart/form-data">
         {% csrf_token %}
-        {{form.as_p}}
-        <button type="submit">إضافة</button>
+
+        <div class="field-row">
+            <!-- This will automatically style the fields based on the form -->
+        </div>
+
+        {{ form.as_p }}
+
+        <!-- Media preview if editing -->
+        {% if form.instance.audio or form.instance.video %}
+        <div class="media-preview">
+            <h4>الوسائط الحالية:</h4>
+            {% if form.instance.audio %}
+            <audio controls>
+                <source src="{{ form.instance.audio.url }}">
+            </audio>
+            {% endif %}
+            {% if form.instance.video %}
+            <video controls width="100%">
+                <source src="{{ form.instance.video.url }}">
+            </video>
+            {% endif %}
+        </div>
+        {% endif %}
+
+        <div class="form-actions">
+            <button type="submit">حفظ الدرس</button>
+        </div>
     </form>
 </div>
-{% endblock content %}
+{% endblock %}

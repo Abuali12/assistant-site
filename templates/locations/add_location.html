@@ -1,9 +1,10 @@
 {% extends 'base.html' %}
+{% load static %}
 
 {% block styles %}
 <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"
     integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin="" />
-
+<link rel="stylesheet" href="{% static 'locations/css/location_form.css' %}">
 {% endblock styles%}
 
 {% block title %}
@@ -14,43 +15,71 @@
 <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"
     integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin="">
 </script>
+<div class="form-container">
+    <h2>إضافة موقع جديد</h2>
+    
+    <div class="location-instructions">
+        <h3>تعليمات:</h3>
+        <ul>
+            <li>انقر على الخريطة لتحديد موقع المسجد أو المركز</li>
+            <li>سيتم تعبئة خطوط الطول والعرض تلقائياً</li>
+            <li>يمكنك إضافة رقم التواصل (اختياري)</li>
+            <li>تأكد من صحة الموقع على الخريطة قبل الحفظ</li>
+        </ul>
+    </div>
+    <form method="post">
+        {% csrf_token %}
+    
+        <div class="field-group">
+            <legend>معلومات الموقع</legend>
+            {{ form.as_p }}
+        </div>
+    
+        <div class="field-group">
+            <legend>تحديد الموقع الجغرافي</legend>
+    
+            <!-- Coordinates display (optional) -->
+    
+            <div id="map"></div>
+            <p>انقر على الخريطة لتحديد موقع الموقع الجغرافي</p>
+    
 
-<form method="post">
-    {% csrf_token %}
-    {{ form.as_p }}
-    <div id="map" style="height: 300px;"></div>
-    <p>حدد الموقع على الخريطة رجاء</p>
-    <button type="submit">إضافة</button>
-</form>
+        </div>
+    
+        <button type="submit">إضافة الموقع</button>
+        <a href="{% url 'locations' %}" class="cancel-btn">إلغاء</a>
+    </form>
+    </div>
+    
+    <script>
+        var map = L.map('map').setView([19.6, 37.22], 13);
+        L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {
+            maxZoom: 19,
+            attribution: '&copy; <a href="http://www.openstreetmap.org/copyright">OpenStreetMap</a>'
+        }).addTo(map);
+
+        var marker;
 
 
+        function onMapClick(e) {
+            const lat = e.latlng.lat;
+            const long = e.latlng.lng;
 
-<script>
-    var map = L.map('map').setView([19.6, 37.22], 13);
-    L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {
-        maxZoom: 19,
-        attribution: '&copy; <a href="http://www.openstreetmap.org/copyright">OpenStreetMap</a>'
-    }).addTo(map);
+            document.getElementById('id_latitude').value = lat;
 
-    var marker;
+            document.getElementById('id_longitude').value = long;
 
-    function onMapClick(e) {
-        const lat = e.latlng.lat;
-        const long = e.latlng.lng;
-
-        document.getElementById('id_latitude').value = lat;
-
-        document.getElementById('id_longitude').value = long;
-
-        if (marker) {
-            map.removeLayer(marker);
+            if (marker) {
+                map.removeLayer(marker);
+            }
+            marker = L.marker([lat, long]).addTo(map);
         }
-        marker = L.marker([lat, long]).addTo(map);
-    }
 
-    map.on('click', onMapClick);
+        map.on('click', onMapClick);
 
-</script>
+    </script>
+    
+</div>
 
 
 {% endblock content %}

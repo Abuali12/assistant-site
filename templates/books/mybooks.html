@@ -2,7 +2,7 @@
 {% load static %}
 
 {% block styles %}
-<link rel="stylesheet" href="{% static 'books/css/index_style.css' %}">
+<link rel="stylesheet" href="{% static 'books/css/books_style.css' %}">
 {% endblock styles%}
 
 {% block title %}
@@ -28,11 +28,13 @@
             <div>
                 <p> {{book.description}} </p>
             </div>
-            <a href="{% url 'edit_book' book.title %}">تعديل </a>
-            <form action="{% url 'delete_book' book.title %}" method="post">
-                {% csrf_token %}
-                <button type="submit">حذف</button>
-            </form>
+            <div class="edit">
+                <a href="{% url 'edit_book' book.title %}">تعديل </a>
+                <form action="{% url 'delete_book' book.title %}" method="post">
+                    {% csrf_token %}
+                    <button type="submit">حذف</button>
+                </form>
+            </div>
         </li>
         {% empty %}
         <div class="empty">

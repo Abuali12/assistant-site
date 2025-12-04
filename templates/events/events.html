@@ -1,28 +1,38 @@
 {% extends 'base.html' %}
+{% load static %}
 
 {% block title %}
 الدورات
 {% endblock title %}
 
+{% block styles %}
+<link rel="stylesheet" href="{% static 'events/css/events.css' %}">
+{% endblock styles %}
+
 {% block content %}
 <div class="container">
+    {% if events %}
+    {% for event in events %}
     <div class="event-card">
-        {% for event in events %}
-        {% if  event.event_img  %}
+        {% if event.event_img %}
         <img src="{{ event.event_img.url }}" alt="صورة الفعالية">
         {% endif %}
-        <h3>عنوان الدورة: <a href="{% url 'event' event.title%}">{{event.title}}</a></h3>
-        <h4>نوع الدورة: {{event.activity_type}} </h4>
-        <p>المكان: <a href="{%url 'location' event.location %}">{{event.location.name}}</a></p>
+
+        <h3>عنوان الدورة: <a href="{% url 'event' event.title %}">{{ event.title }}</a></h3>
+        <h4>نوع الدورة: {{ event.activity_type }}</h4>
+        <p>المكان: <a href="{% url 'location' event.location %}">{{ event.location.name }}</a></p>
         <p>يقدمها: {{ event.teacher }}</p>
-        <br><br>
-        {% endfor %}
     </div>
-    
+    {% endfor %}
+    {% else %}
+    <div class="event-card">
+        <!-- Empty state handled by CSS or add message here -->
+    </div>
+    {% endif %}
+
     <div class="add-event">
         <p>لديك دورة تريد إضافتها؟ <a href="{% url 'add_event' %}">اضغط هنا</a></p>
     </div>
 </div>
-
 
 {% endblock content %}

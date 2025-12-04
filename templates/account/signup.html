@@ -28,23 +28,18 @@
         
                 <button type="submit">أنشئ الحساب</button>
             </fieldset>
-        </form>
+
         
         <p>لديك حساب بالفعل؟ <a href=" {%url 'account_login'%} ">سجل الدخول</a></p>
-        
         <hr>
+
         <a class="google" href="{% provider_login_url 'google' %}">
-            <img src="{% static 'icons/google.png' %}" alt="">
-            تسجيل الدخول بواسطة google
-        </a>
-        <a class="facebook" href="{% provider_login_url 'facebook' %}">
-            <img src="{% static 'icons/facebook.png' %}" alt="">
-            تسجيل الدخول بواسطة facebook
+            التسجيل بواسطة Google
         </a>
         {% for message in messages %}
         <p> {{message}} </p>
         {% endfor %}
-    
+    </form>
     </div>
 
 </body>

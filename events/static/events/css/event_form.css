@@ -1,0 +1,287 @@
+/* event-form.css - Styling for Event ModelForm */
+
+/* Override for checkboxselectmultiple */
+ul {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+}
+
+ul.checkbox-select-multiple {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(120px, 1fr));
+    gap: 0.8rem;
+    padding: 1rem;
+    background: var(--gold-light);
+    border-radius: 8px;
+    border: 1px solid var(--gold-secondary);
+}
+
+ul.checkbox-select-multiple li {
+    margin: 0;
+}
+
+ul.checkbox-select-multiple label {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    cursor: pointer;
+    padding: 0.5rem;
+    border-radius: 6px;
+    background: var(--white);
+    transition: all 0.2s ease;
+}
+
+ul.checkbox-select-multiple label:hover {
+    background: rgba(212, 175, 55, 0.1);
+}
+
+ul.checkbox-select-multiple input[type="checkbox"] {
+    width: auto;
+    margin: 0;
+    cursor: pointer;
+}
+
+/* DateTime input styling */
+input[type="datetime-local"] {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    width: 100%;
+    padding: 0.8rem 1rem;
+    border: 2px solid #E5E7EB;
+    border-radius: 8px;
+    background: var(--white);
+    color: var(--text-dark);
+    font-size: 1rem;
+    transition: all 0.2s ease;
+}
+
+input[type="datetime-local"]:focus {
+    outline: none;
+    border-color: var(--gold-primary);
+    box-shadow: 0 0 0 3px rgba(212, 175, 55, 0.1);
+}
+
+/* Select dropdowns */
+select[name="location"],
+select[name="activity_type"] {
+    width: 100%;
+    padding: 0.8rem 1rem;
+    padding-right: 2.5rem;
+    border: 2px solid #E5E7EB;
+    border-radius: 8px;
+    background: var(--white);
+    color: var(--text-dark);
+    font-size: 1rem;
+    transition: all 0.2s ease;
+    cursor: pointer;
+}
+
+/* Boolean field (is_recursive) styling */
+.field-boolean {
+    padding: 1rem;
+    background: var(--gold-light);
+    border-radius: 8px;
+    border: 1px solid var(--gold-secondary);
+    margin-bottom: 1.5rem;
+}
+
+.field-boolean label {
+    display: flex;
+    align-items: center;
+    gap: 0.8rem;
+    cursor: pointer;
+    font-weight: 600;
+    color: var(--dark-brown);
+}
+
+.field-boolean input[type="checkbox"] {
+    width: 20px;
+    height: 20px;
+    margin: 0;
+    cursor: pointer;
+}
+
+.field-boolean .helptext {
+    display: block;
+    color: #6B7280;
+    font-size: 0.85rem;
+    margin-top: 0.5rem;
+    margin-right: 28px;
+}
+
+/* Days field help text */
+.field-days .helptext {
+    display: block;
+    color: #6B7280;
+    font-size: 0.85rem;
+    margin-top: 0.5rem;
+    padding: 0.5rem;
+    background: rgba(255, 255, 255, 0.5);
+    border-radius: 4px;
+}
+
+/* Organizer field styling (disabled) */
+.field-organizer {
+    background: #F9FAFB;
+    padding: 1rem;
+    border-radius: 8px;
+    border: 2px solid #D1D5DB;
+    color: #6B7280;
+}
+
+.field-organizer label {
+    color: #6B7280;
+}
+
+.field-organizer input {
+    background: transparent;
+    color: #6B7280;
+    cursor: not-allowed;
+}
+
+/* Teacher field (optional) styling */
+input[name="teacher"] {
+    font-style: italic;
+}
+
+/* Image upload specific */
+input[type="file"][name="event_img"] {
+    border-color: var(--gold-primary);
+    background: var(--gold-light);
+}
+
+input[type="file"][name="event_img"]::file-selector-button {
+    background: var(--gold-primary);
+}
+
+input[type="file"][name="event_img"]::file-selector-button:hover {
+    background: var(--dark-brown);
+}
+
+/* Form section headers */
+.form-section {
+    margin: 2rem 0;
+    padding: 1.5rem;
+    background: linear-gradient(135deg, var(--gold-light) 0%, transparent 100%);
+    border-radius: 10px;
+    border-right: 3px solid var(--gold-primary);
+}
+
+.form-section h3 {
+    color: var(--dark-brown);
+    font-size: 1.2rem;
+    margin-bottom: 1rem;
+    padding-bottom: 0.5rem;
+    border-bottom: 1px solid var(--gold-secondary);
+}
+
+/* Date range styling */
+.date-range {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1rem;
+    margin-bottom: 1.5rem;
+}
+
+@media (max-width: 768px) {
+    .date-range {
+        grid-template-columns: 1fr;
+        gap: 1.5rem;
+    }
+}
+
+/* Required field indicator */
+form p:has(input:required, select:required, textarea:required) label::after {
+    content: " *";
+    color: #DC2626;
+    font-size: 1.1rem;
+}
+
+/* Checkbox group legend */
+.checkbox-group legend {
+    display: block;
+    color: var(--dark-brown);
+    font-weight: 600;
+    margin-bottom: 0.8rem;
+    font-size: 1rem;
+}
+
+/* Event form specific instructions */
+.event-form-instructions {
+    background: var(--gold-light);
+    padding: 1.5rem;
+    border-radius: 8px;
+    margin-bottom: 2rem;
+    border-right: 3px solid var(--gold-primary);
+}
+
+.event-form-instructions h3 {
+    color: var(--dark-brown);
+    font-size: 1.1rem;
+    margin-bottom: 0.8rem;
+}
+
+.event-form-instructions ul {
+    padding-right: 1.5rem;
+}
+
+.event-form-instructions li {
+    color: var(--text-dark);
+    font-size: 0.9rem;
+    line-height: 1.5;
+    margin-bottom: 0.5rem;
+}
+
+/* Responsive adjustments for checkbox grid */
+@media (max-width: 768px) {
+    ul.checkbox-select-multiple {
+        grid-template-columns: repeat(auto-fill, minmax(100px, 1fr));
+        gap: 0.6rem;
+    }
+}
+
+@media (max-width: 480px) {
+    ul.checkbox-select-multiple {
+        grid-template-columns: 1fr;
+    }
+}
+
+/* Submit button specific to event form */
+.event-form-submit {
+    background: var(--gold-primary);
+    color: var(--white);
+    border: none;
+    padding: 1rem 2rem;
+    border-radius: 8px;
+    font-size: 1.1rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    width: 100%;
+    margin-top: 2rem;
+}
+
+.event-form-submit:hover {
+    background: var(--dark-brown);
+    transform: translateY(-2px);
+    box-shadow: 0 8px 20px rgba(212, 175, 55, 0.2);
+}
+
+/* Cancel button */
+.event-form-cancel {
+    display: inline-block;
+    width: 100%;
+    padding: 1rem;
+    background: #6B7280;
+    color: var(--white);
+    text-decoration: none;
+    border-radius: 8px;
+    text-align: center;
+    font-weight: 600;
+    margin-top: 1rem;
+    transition: all 0.2s ease;
+}
+
+.event-form-cancel:hover {
+    background: #4B5563;
+}
