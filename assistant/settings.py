@@ -57,7 +57,7 @@ INSTALLED_APPS = [
 
 ]
 
-SITE_ID= 2
+SITE_ID= 1
 
 MIDDLEWARE = [
     'django.middleware.security.SecurityMiddleware',
@@ -89,6 +89,8 @@ ACCOUNT_SIGNUP_FIELDS = ['email*', 'username*', 'password1*', 'password2*']
 ACCOUNT_LOGIN_METHODS = {'username'}
 LOGIN_REDIRECT_URL= 'index'
 ACCOUNT_LOGOUT_REDIRECT_URL= 'index'
+ACCOUNT_ERROR_REDIRECT_URL= 'login'
+ACCOUNT_AUTHENTICATION_METHOD= 'none'
 SOCIALACCOUNT_LOGIN_ON_GET= True
 ACCOUNT_LOGOUT_ON_GET= True
 
