@@ -35,7 +35,7 @@ class Event(models.Model):
     event_img= models.ImageField(upload_to='event_imgs',verbose_name=_('صورة الدورة'), blank=True, null=True)
     location= models.ForeignKey(Location, on_delete=models.CASCADE, verbose_name=_('المكان'), related_name='events')
     activity_type=models.ForeignKey(Activity,on_delete=models.PROTECT, verbose_name=_('نوع الدورة'), related_name='type')
-    days= models.ManyToManyField(Days, verbose_name=_('الايام'), null=True)
+    days= models.ManyToManyField(Days, verbose_name=_('الايام'))
     starting= models.DateTimeField(verbose_name=_('تاريخ البدء'), null= True)
     ending= models.DateTimeField(blank=True, null=True, verbose_name=_('تاريخ الإنتهاء'))
     is_recusive= models.BooleanField(default=False, verbose_name=_('دورة مكررة'))
