@@ -27,13 +27,14 @@ def myevents(request):
 def add_event(request):
     profile= Profile.objects.get(user= request.user)
     if request.method == 'POST':
-        form= EventForm(request.POST, user=request.user)
+        form= EventForm(request.POST, request.FILES, user=request.user)
         if form.is_valid():
             event= form.save(commit=False)
             event.organizer= request.user
             profile.is_organizer= True
             profile.save()
             event.save()
+            form.save_m2m()
             return redirect('events')
     else:
         form= EventForm(user= request.user)
@@ -49,6 +50,7 @@ def edit_event(request, event_name):
             event= form.save(commit=False)
             event.organizer= request.user
             event.save()
+            form.save_m2m()
             return redirect('myevents')
     else:
         form= EventForm(user= request.user, instance= event)
