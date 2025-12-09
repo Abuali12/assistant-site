@@ -17,14 +17,16 @@
         {% for book in books %}
         <li class="book-item">
             <a class="book-link" href="{% url 'book' book.title %}">
+                {% if book.image %}
                 <img src="{{ book.image.url }}" alt="book cover">
+                {% endif %}
                 <h2>
                 {{ book.title }}
                 </h2>
             </a>
 
             <h3>المؤلف: {{ book.author }}</h3>
-            <h4> يشرحه: {{book.teacher}} </h4>
+            <h3> يشرحه: {{book.teacher}} </h3>
             <div>
                 <p> {{book.description}} </p>
             </div>

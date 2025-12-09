@@ -18,11 +18,9 @@
         {% csrf_token %}
 
         <div class="field-row">
-            <!-- This will automatically style the fields based on the form -->
 
         </div>
         {{ form.as_p }}
-        <!-- Media preview if editing -->
         {% if form.instance.audio or form.instance.video %}
         <div class="media-preview">
             <h4>الوسائط الحالية:</h4>

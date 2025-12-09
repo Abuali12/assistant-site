@@ -86,12 +86,13 @@ FILE_UPLOAD_MAX_MEMORY_SIZE= 100*1024*1024
 # login method
 
 
-ACCOUNT_SIGNUP_FIELDS = ['email*', 'username*', 'password1*', 'password2*']
+ACCOUNT_SIGNUP_FIELDS = ['email', 'username*', 'password1*', 'password2*']
 ACCOUNT_LOGIN_METHODS = {'username'}
 LOGIN_REDIRECT_URL= 'index'
 ACCOUNT_LOGOUT_REDIRECT_URL= 'index'
-ACCOUNT_ERROR_REDIRECT_URL= 'login'
-ACCOUNT_AUTHENTICATION_METHOD= 'none'
+ACCOUNT_ERROR_REDIRECT_URL= 'signup'
+ACCOUNT_EMAIL_VERIFICATION= 'none'
+EMAIL_BACKEND='django.core.mail.backends.dummy.EmailBackend'
 SOCIALACCOUNT_LOGIN_ON_GET= True
 ACCOUNT_LOGOUT_ON_GET= True
 
