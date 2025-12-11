@@ -12,18 +12,22 @@
 {% block content %}
 <div class="container">
     {% if events %}
+    <div class="events-grid">
     {% for event in events %}
     <div class="event-card">
+        <a href="{% url 'event' event.title %}">
         {% if event.event_img %}
         <img src="{{ event.event_img.url }}" alt="صورة الفعالية">
         {% endif %}
 
-        <h3>عنوان الدورة: <a href="{% url 'event' event.title %}">{{ event.title }}</a></h3>
+        <h3>{{ event.title }}</h3>
+        </a>
         <h4>نوع الدورة: {{ event.activity_type }}</h4>
         <p>المكان: <a href="{% url 'location' event.location %}">{{ event.location.name }}</a></p>
         <p>يقدمها: {{ event.teacher }}</p>
     </div>
     {% endfor %}
+    </div>
     {% endif %}
 
     <div class="add-event">
