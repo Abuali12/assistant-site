@@ -2,7 +2,7 @@
 {% load static %}
 
 {% block styles %}
-<link rel="stylesheet" href="{% static 'books/css/index_style.css' %}">
+<link rel="stylesheet" href="{% static 'books/css/books_style.css' %}">
 {% endblock styles%}
 
 {% block title %}
@@ -16,7 +16,9 @@
         {% for book in books %}
         <li class="book-item">
             <a class="book-link" href="{% url 'book' book.title %}">
+                {% if book.image %}
                 <img src="{{ book.image.url }}" alt="book cover">
+                {% endif %}
                 <h2>{{ book.title }}</h2>
             </a>
 

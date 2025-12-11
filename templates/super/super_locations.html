@@ -2,7 +2,7 @@
 {% load static %}
 
 {% block styles %}
-
+<link rel="stylesheet" href="{% static 'locations/css/locations.css' %}">
 {% endblock styles%}
 
 {% block title %}
@@ -11,6 +11,7 @@
 
 {% block content %}
 <div class="container">
+    
     <div class="locations_list">
         {% for location in locations %}
         <h3><a href="{% url 'location' location.name %}">{{ location.name }}</a></h3>
