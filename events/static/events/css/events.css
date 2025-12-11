@@ -108,7 +108,12 @@
 }
 
 .event-card a {
-    color: inherit;
+    color: var(--dark-brown);
+    font-size: 1.4rem;
+    margin: 0.5rem 0;
+    position: relative;
+    padding-bottom: 0.5rem;
+    z-index: 1;
     text-decoration: none;
     transition: all 0.3s ease;
 }
