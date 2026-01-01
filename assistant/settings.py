@@ -26,7 +26,7 @@ load_dotenv(BASE_DIR / '.env')
 
 SECRET_KEY = os.environ.get('DJANGO_SECRET_KEY')
 
-SITE_ID= int(os.environ.get('SITE_ID')) 
+SITE_ID= int(os.environ.get('SITE_ID', 1)) 
 
 DEBUG= os.environ.get('DEBUG') ==  'True'
 
