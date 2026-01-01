@@ -17,17 +17,13 @@
 
         <h6><a href="{% url 'add_lesson' book.title %}">إضافة درس</a></h6>
         <hr>
-        {% for lesson in lessons %}
-        <h6><a href="#{{lesson.title}}">{{ lesson.title }}</a>
-        </h6>
-        {% endfor %}
-        {% else %}
+        {% endif %}
         {% for lesson in lessons %}
         <h6><a href="#{{lesson.title}}">{{ lesson.title }}</a></h6>
         {% empty %}
         <h6>دروس جديدة قريبا</h6>
         {% endfor %}
-        {% endif %}
+
     </aside>
     
     <main>
@@ -35,7 +31,7 @@
     
         <div class="group-block">
             {% for lesson in lessons %}
-            <p id="{{lesson.title}}"><a href="{% url 'lesson' book.title lesson.title %}">{{lesson.content}}</a></p>
+            <p id="{{lesson.title}}"><a href="{% url 'lesson' book.title lesson.title %}">{{lesson.content|linebreaks }}</a></p>
             {% endfor %}
         </div>
     </main>
