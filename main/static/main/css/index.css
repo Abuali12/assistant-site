@@ -35,6 +35,25 @@
     justify-content: center;
 }
 
+.container h2 {
+    color: var(--dark-brown);
+    font-size: 2.2rem;
+    margin-bottom: 0.5rem;
+    padding-bottom: 0.5rem;
+    border-bottom: 3px double var(--gold-primary);
+    display: inline-block;
+    position: relative;
+}
+
+.container h3 {
+    color: var(--text-dark);
+    font-size: 1.3rem;
+    margin-bottom: 2rem;
+    font-weight: 500;
+    line-height: 1.6;
+    padding: 0 1rem;
+}
+
 .container a::before {
     content: "";
     position: absolute;
@@ -143,6 +162,31 @@
     font-weight: bold;
 }
 
+.container a h2::after {
+    content: "";
+    position: absolute;
+    bottom: 0;
+    right: 50%;
+    transform: translateX(50%);
+    width: 40px;
+    height: 2px;
+    background: var(--gold-primary);
+    transition: width 0.3s ease;
+}
+
+.container a:hover h2::after {
+    width: 60px;
+}
+
+/* Feature descriptions */
+.container a p {
+    color: var(--text-dark);
+    font-size: 1rem;
+    line-height: 1.6;
+    margin: 0.5rem 0 0 0;
+    flex-grow: 1;
+    padding: 0 0.5rem;
+}
 /* Animation */
 @keyframes fadeInUp {
     from {
