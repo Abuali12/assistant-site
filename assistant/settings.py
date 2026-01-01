@@ -24,11 +24,11 @@ BASE_DIR = Path(__file__).resolve().parent.parent
 from dotenv import load_dotenv
 load_dotenv(BASE_DIR / '.env')
 
-SECRET_KEY = os.environ.get('DJANGO_SECRET_KEY')
+SECRET_KEY = os.environ.get('DJANGO_SECRET_KEY', 'dhhdbacflyerl')
 
 SITE_ID= int(os.environ.get('SITE_ID', 1)) 
 
-DEBUG= os.environ.get('DEBUG') ==  'True'
+DEBUG= os.environ.get('DEBUG','True') ==  'True'
 
 if not SECRET_KEY:
     raise RuntimeError('DJANGO_SECRET_KEY not set')
