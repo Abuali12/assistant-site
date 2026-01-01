@@ -1,0 +1,2 @@
+{% load i18n %}
+{% blocktrans %}ارسلت رسالة التحقق من البريد الإلكتروني إلى العنوان: {{email}}{% endblocktrans %}

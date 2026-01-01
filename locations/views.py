@@ -22,6 +22,10 @@ def locations(request):
         locations= locations.filter(hood__icontains=hood)
     return render(request, 'locations/locations.html', {'locations': locations})
 
+def clear(request):
+    if request.method =='POST':
+        return redirect('locations')
+
 def location(request, location_name):
     location= get_object_or_404(Location, name=location_name)
     events= location.events.all()

@@ -13,7 +13,7 @@
 <div class="container">
     <h2> {{book_title}} </h2>
     <h3> {{lesson.title}} </h3>
-    <p> {{lesson.content}} </p>
+    <p> {{lesson.content|linebreaks}} </p>
     <hr>
     {% if lesson.extra %}
     <dt>الشرح:</dt>

@@ -26,7 +26,9 @@ load_dotenv(BASE_DIR / '.env')
 
 SECRET_KEY = os.environ.get('DJANGO_SECRET_KEY')
 
-DEBUG= os.environ.get('DEBUG') == 'True'
+SITE_ID= int(os.environ.get('SITE_ID')) 
+
+DEBUG= os.environ.get('DEBUG') ==  'True'
 
 if not SECRET_KEY:
     raise RuntimeError('DJANGO_SECRET_KEY not set')
@@ -64,7 +66,6 @@ INSTALLED_APPS = [
 
 ]
 
-SITE_ID= 2
 
 MIDDLEWARE = [
     'django.middleware.security.SecurityMiddleware',
@@ -87,8 +88,12 @@ FILE_UPLOAD_MAX_MEMORY_SIZE= 100*1024*1024
 
 # all auth settings
 
-# ACCOUNT_ADAPTER='login.adapter.MyAdapter'
+ACCOUNT_ADAPTER='login.adapter.MyAdapter'
 
+ACCOUNT_FORMS ={
+    'login':'login.forms.ArabicLoginForm',
+    'signup':'login.forms.ArabicSignupForm'
+}
 # login method
 
 

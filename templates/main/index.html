@@ -12,20 +12,25 @@
 
 {% block content %}
 <div class="container">
+    <h2>مساعد الدراسة</h2>
+    <h3>اهلا بكم في مساعد أول تطبيق لتعلم الدين الإسلامي في السودان<h3>
     <ul>
         <li><a href="{% url 'books' %}">
                 <img src="{% static 'main/imgs/book.png' %}" alt="الكتب">
                 <h2>الكتب</h2>
+                <p>اقرا واستمع لشروحات اشهر الكتب بطريقة منظمة وميسرة</p>
             </a>
         </li>
         <li><a href="{% url 'events' %}">
                 <img src="{% static 'main/imgs/event.jpg' %}" alt="الدورات">
                 <h2>الدورات</h2>
+                <p>تعرف على الدورات والحلقات من حولك بمواقيتها ومواقعها.</p>
             </a>
         </li>
         <li><a href="{% url 'locations' %}">
                 <img src="{% static 'main/imgs/map.png' %}" alt="المواقع">
                 <h2>المساجد</h2>
+                <p>اطلع على المساجد والمراكز بالقرب منك لتعرف الدورات المقامة بها.</p>
             </a>
         </li>
     </ul>

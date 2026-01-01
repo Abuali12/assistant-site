@@ -19,16 +19,20 @@
 <div class="container">
 
     <div class="filters">
-        <form action="" method="get">
+        <form method="get">
             <label for="search">البحث</label>
-            <input type="text" name="search" id="search" placeholder="بحث بالاسم" value="{{ request.get.name }}">
+            <input type="text" name="search" id="search" placeholder="بحث بالاسم" value="{{ request.GET.search }}">
             <label for="state">الولاية</label>
-            <input type="text" name="state" id="state">
+            <input type="text" name="state" id="state" value="{{ request.GET.state }}">
             <label for="city">المدينة</label>
-            <input type="text" name="city" id="city">
+            <input type="text" name="city" id="city" value="{{ request.GET.city }}">
             <label for="hood">الحي</label>
-            <input type="text" name="hood" id="hood">
+            <input type="text" name="hood" id="hood" value="{{ request.GET.hood }}">
             <button type="submit">بحث</button>
+        </form>
+        <form action="{% url 'clear' %}" method="post">
+            {% csrf_token %}
+            <button type="submit">الكل</button>
         </form>
     </div>
 

@@ -7,4 +7,5 @@ urlpatterns =[
     path('edit_location/<str:location_name>/', views.edit_location, name='edit_location'),
     path('delete_location/<str:location_name>/', views.delete_location, name='delete_location'),
     path('location/<str:location_name>/', views.location, name='location'),
+    path('clear', views.clear, name='clear'),
 ]

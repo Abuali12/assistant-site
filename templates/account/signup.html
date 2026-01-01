@@ -10,25 +10,57 @@
 </head>
 <body>
     <div class="container">
+        {% include 'includes/messages.html' %}
         <form action="{% url 'account_signup' %}" method="post">
             {% csrf_token %}
             <h2>إنشاء حساب</h2>
             <fieldset>
-                <label for="username">اسم المستخدم</label>
-                <input type="text" id="username" name="username" required><br>
+                <label >اسم المستخدم</label>
+                <input type="text" name="username" required><br>
+                {% if form.username.errors %}
+                {% for error in form.username.errors %}
+                <span class="error">{{ error }}</span>
+                {% endfor %}
+                {% endif %}<br>
         
-                <label for="email">البريد الإلكتروني</label>
-                <input type="email" id="email" name="email" required><br>
+                
+                <label>البريد الإلكتروني</label>
+                <input type="email" name="email">
+                {% if form.email.errors %}
+                    {% for error in form.email.errors %}
+                    <span class="error">{{ error }}</span>
+                    {% endfor %}
+                {% endif %}<br>
         
-                <label for="password">كلمة السر</label>
-                <input type="password" id="password" name="password1" required><br>
+                <label for="password1">كلمة السر</label>
+                <input type="password" name="password1" required>
+                {% if form.password1.errors %}
+                {% for error in form.password1.errors %}
+                <span class="error"> {{ error }} </span>
+                {% endfor %}
+                {% endif %}
+                <br>
         
-                <label for="confirm password">تأكيد كلمة السر</label>
-                <input type="password" id="confirm password" name="password2" required><br>
-        
+                <label for="password2">تأكيد كلمة السر</label>
+                <input type="password" id="password2" name="password2" required>
+                {% if form.password2.errors %}
+                {% for error in form.password2.errors %}
+                <span class="error"> {{ error }} </span>
+                {% endfor %}
+                {% endif %}
+                <br>
+
+                {% if form.non_field_errors %}
+                <div class="form-errors">
+                {% for error in form.non_field_errors %}
+                    <p class="error">{{ error }}</p>
+                {% endfor %}  
+                </div> 
+                {% endif %}
                 <button type="submit">أنشئ الحساب</button>
             </fieldset>
 
+    
         
         <p>لديك حساب بالفعل؟ <a href=" {%url 'account_login'%} ">سجل الدخول</a></p>
         <hr>
@@ -36,9 +68,7 @@
         <a class="google" href="{% provider_login_url 'google' %}">
             التسجيل بواسطة Google
         </a>
-        {% for message in messages %}
-        <p> {{message}} </p>
-        {% endfor %}
+
     </form>
     </div>
 
