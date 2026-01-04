@@ -127,6 +127,10 @@
     font-size: 1.1rem !important;
 }
 
+.leaflet-popup-content a {
+    text-decoration: none;
+    color: var(--gold-primary);
+}
 .leaflet-popup-tip {
     background: var(--gold-primary) !important;
 }

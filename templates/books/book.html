@@ -31,10 +31,9 @@
     
         <div class="group-block">
             {% for lesson in lessons %}
-            <p id="{{lesson.title}}"><a href="{% url 'lesson' book.title lesson.title %}">{{lesson.content|linebreaks }}</a></p>
+            <div id="{{lesson.title}}"><a href="{% url 'lesson' book.title lesson.title %}">{{lesson.content|linebreaks }}</a></div>
             {% endfor %}
         </div>
     </main>
-    
 </div>
 {% endblock content %}

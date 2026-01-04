@@ -14,6 +14,7 @@ def books(request):
 def book(request, book_title):
     book= get_object_or_404(Book,title= book_title)
     lessons=book.lessons.all()
+    print(lessons)
     context= {'lessons': lessons, 'book': book}
     return render(request, 'books/book.html',context)
 
@@ -41,7 +42,9 @@ def add_lesson(request, book_title):
     if request.method == "POST":
         form= LessonForm(request.POST, request.FILES)
         if form.is_valid():
-            form.save()
+            lesson=form.save(commit=False)
+            lesson.book= book
+            lesson.save()
             return redirect('book', book_title)
     else:
         form= LessonForm()

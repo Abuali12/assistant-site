@@ -26,11 +26,6 @@
 
     <form method="post" enctype="multipart/form-data">
         {% csrf_token %}
-
-        <div class="field-row">
-            <!-- This will automatically style the fields based on the form -->
-        </div>
-
         {{ form.as_p }}
 
         <!-- Media preview if editing -->

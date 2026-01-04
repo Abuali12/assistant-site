@@ -17,7 +17,7 @@
     <hr>
     {% if lesson.extra %}
     <dt>الشرح:</dt>
-    <dd>{{lesson.extra}}</dd>
+    <dd>{{lesson.extra|linebreaks }}</dd>
     {% endif %}
 
     {% if lesson.audio %}
